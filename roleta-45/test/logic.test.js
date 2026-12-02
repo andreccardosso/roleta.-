@@ -44,32 +44,40 @@ test('ângulo: vizinhos físicos e simetria circular', () => {
   }
 });
 
-test('limite de 45°: 4 posições (38,9°) vale, 5 posições (48,6°) não', () => {
-  const i = R.POS[0];
-  const at = k => R.ORDER[(i + k + 37) % 37];
-  assert.ok(R.isValid(0, at(4)));
-  assert.ok(R.isValid(0, at(-4)));
-  assert.ok(!R.isValid(0, at(5)));
-  assert.ok(!R.isValid(0, at(-5)));
+test('setores A/B/C: janela de 45° centrada em 60°, 180° e 300°', () => {
+  assert.deepEqual(R.SECTORS, ['A', 'B', 'C']);
+  assert.equal(R.sectorOf(R.ORDER[6]), 'A');
+  assert.equal(R.sectorOf(R.ORDER[18]), 'B');
+  assert.equal(R.sectorOf(R.ORDER[31]), 'C');
+  assert.equal(R.isValid(0, 0), false);
+  for (const n of R.ORDER) {
+    const s = R.sectorOf(n);
+    if (s) {
+      const center = R.SECTOR_CENTERS[s];
+      const a = R.wheelAngle(n);
+      const d = Math.min(Math.abs(a-center), 360-Math.abs(a-center));
+      assert.ok(d <= 22.5 + 1e-9);
+    }
+  }
 });
 
-test('jogada: nunca mais de 3 picks, todos válidos, operações distintas, ≤ ±45°', () => {
+test('jogada: no máximo um resultado por setor e operações distintas', () => {
   const rnd = seeded(1);
   let st = R.newCycle(1, rnd);
   for (let k = 0; k < 2000; k++) {
-    const n = k % 37;
-    const out = R.play(st, n, rnd);
+    const out = R.play(st, k % 37, rnd);
     const p = out.play;
     assert.ok(p.picks.length <= 3);
     assert.equal(p.ok, p.picks.length === 3);
+    assert.equal(new Set(p.picks.map(x => x.sector)).size, p.picks.length);
     for (const x of p.picks) {
-      assert.ok(x.deg <= 45 + 1e-9, 'pick fora de 45°');
-      assert.equal(x.result, R.calc(n, x.op));
+      assert.ok(['A', 'B', 'C'].includes(x.sector));
+      assert.equal(R.sectorOf(x.result), x.sector);
+      assert.equal(x.result, R.calc(p.n, x.op));
     }
-    for (const x of p.discarded) assert.ok(x.deg > 45);
     const ops = p.picks.concat(p.discarded).map(x => x.op);
-    assert.equal(new Set(ops).size, ops.length, 'operação repetida na mesma jogada');
-    if (p.ok) assert.equal(new Set(p.picks.map(x => x.result)).size >= 1, true);
+    assert.equal(new Set(ops).size, ops.length);
+    assert.deepEqual(p.missingSectors, R.SECTORS.filter(s => !p.picks.some(x => x.sector === s)));
     st = out.state;
   }
 });
@@ -95,14 +103,11 @@ test('nenhuma operação repete antes de completar o ciclo; ciclo reinicia sozin
   assert.ok(cyclesCompleted > 100);
 });
 
-test('falha informada quando faltam operações válidas (sem ampliar ângulo)', () => {
-  // Estado com apenas 2 operações restantes -> impossível obter 3
+test('informa setores faltantes quando as dez operações não completam A/B/C', () => {
   const out = R.play({ cycle: 3, remaining: [10, 20] }, 5, seeded(2));
   assert.equal(out.play.ok, false);
-  assert.ok(out.play.picks.length <= 2);
   assert.equal(out.state.remaining.length, 0);
-  for (const x of out.play.picks) assert.ok(x.deg <= 45);
-  // próxima jogada abre o ciclo seguinte automaticamente
+  assert.equal(out.play.missingSectors.length, 3 - out.play.picks.length);
   const next = R.play(out.state, 5, seeded(3));
   assert.equal(next.play.cycle, 4);
 });
