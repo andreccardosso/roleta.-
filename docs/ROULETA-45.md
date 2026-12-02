@@ -1,6 +1,17 @@
 # Roleta 45° — especificação funcional
 
-> **Status:** documentação da nova versão. O código desta versão ainda precisa ser integrado ao repositório; a aplicação anterior `y-roulette/` será preservada.
+> **Status:** implementação em `roleta-45/` (interface web + casca Android). Lógica testada em Node; APK gerado pelo workflow `Build ROULETA 45 APK`. A aplicação anterior `y-roulette/` permanece intacta.
+
+## Implementação
+
+- `roleta-45/web/` — interface (`index.html`, `style.css`, `app.js`) e lógica pura (`logic.js`).
+- `roleta-45/test/logic.test.js` — testes (`node --test roleta-45/test/logic.test.js`).
+- `roleta-45/android/` — projeto Android (WebView, ícone próprio, `resizeableActivity` para tela dividida); usa `roleta-45/web/` como assets.
+- `.github/workflows/build-roleta-45.yml` — roda os testes e gera o APK debug (artefato `roleta-45-debug`).
+
+## Comportamento quando faltam referências válidas
+
+Com ±45° e a roda física, o arco cobre no máximo 4 posições para cada lado (4 × 9,73° = 38,9°; 5 posições = 48,6° ficam fora). Por isso muitos números têm menos de três operações válidas entre as dez; nesses casos o app informa que não foi possível encontrar três referências, mostra as válidas encontradas, não repete operações e não amplia o ângulo. A jogada consome as operações restantes e o toque seguinte abre um novo ciclo automaticamente.
 
 ## Objetivo
 

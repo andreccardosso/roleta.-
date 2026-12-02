@@ -5,7 +5,7 @@ Este repositório reúne ferramentas e protótipos relacionados à análise de r
 ## Aplicações
 
 - **[Y Roulette Analyzer](./y-roulette/)** — aplicação anterior de análise de movimento. Deve ser preservada durante o desenvolvimento de novas versões.
-- **Roleta 45°** — nova aplicação compacta planejada para uso em tela dividida, com painel europeu de 0 a 36 e três referências de subtração filtradas por um arco físico de ±45°.
+- **[Roleta 45°](./roleta-45/)** — aplicação compacta para uso em tela dividida, com painel europeu de 0 a 36 e três referências de subtração filtradas por um arco físico de ±45°. APK gerado pelo workflow `Build ROULETA 45 APK` (aba Actions).
 
 ## Documentação
 

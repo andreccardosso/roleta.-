@@ -1,0 +1,39 @@
+name: Build ROULETA 45 APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'roleta-45/**'
+      - '.github/workflows/build-roleta-45.yml'
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes da lógica (ordem europeia, 10 subtrações, ±45°, ciclo, persistência)
+        run: node --test roleta-45/test/logic.test.js
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
+        working-directory: roleta-45/android
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: roleta-45-debug
+          path: roleta-45/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
