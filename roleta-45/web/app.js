@@ -43,8 +43,8 @@
         var num = el('div', 'num ' + R.colorOf(it.result), String(it.result));
         num.style.background = ({ red: 'var(--red)', black: 'var(--black)', green: 'var(--green)' })[R.colorOf(it.result)];
         c.appendChild(num);
-        c.appendChild(el('div', 'op', p.n + ' − ' + it.op));
-        c.appendChild(el('div', 'deg', fmtDeg(it.deg)));
+        c.appendChild(el('div', 'op', 'Setor ' + it.sector + ' · ' + p.n + ' − ' + it.op));
+        c.appendChild(el('div', 'deg', fmtDeg(it.deg) + ' da entrada'));
         results.appendChild(c);
         btns[it.result].classList.add('hit');
       } else {
@@ -53,12 +53,12 @@
       }
     }
     if (p.discarded.length) {
-      results.appendChild(el('div', 'disc', 'Descartadas (>45°): ' + p.discarded.map(function (x) {
-        return '−' + x.op + ' → ' + x.result + ' (' + fmtDeg(x.deg) + ')';
+      results.appendChild(el('div', 'disc', 'Operações consumidas sem resultado: ' + p.discarded.map(function (x) {
+        return '−' + x.op + ' → ' + x.result + ' (' + (x.sector || 'fora das janelas') + ')';
       }).join(' · ')));
     }
     if (!p.ok) {
-      msg.textContent = 'Não foi possível encontrar três referências válidas dentro de ±45° com as operações ainda disponíveis neste ciclo. Nada foi repetido nem ampliado; o próximo toque abre um novo ciclo.';
+      msg.textContent = 'Não foi possível preencher os três setores com as operações restantes deste ciclo. Nenhuma subtração foi repetida nem a janela ampliada. Setores faltantes: ' + p.missingSectors.join(', ') + '';
       msg.hidden = false;
     }
   }
