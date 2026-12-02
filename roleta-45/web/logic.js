@@ -11,7 +11,10 @@
   var OPS = [10, 20, 18, 15, 3, 9, 6, 12, 5, 8];
   var SIZE = 37;
   var DEG_PER_POS = 360 / SIZE;
-  var LIMIT_DEG = 45;
+  var LIMIT_DEG = 45; // largura da janela de cada setor
+  var HALF_LIMIT_DEG = LIMIT_DEG / 2;
+  var SECTOR_CENTERS = { A: 60, B: 180, C: 300 };
+  var SECTORS = ['A', 'B', 'C'];
   var NEEDED = 3;
   var REDS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
   var STORAGE_KEY = 'roleta45:v1';
@@ -30,7 +33,20 @@
     return Math.min(d, SIZE - d) * DEG_PER_POS;
   }
 
-  function isValid(n, r) { return angularDistance(n, r) <= LIMIT_DEG + 1e-9; }
+  // A, B e C ocupam setores de 120°. Em cada setor, a janela válida tem 45°,
+  // centralizada no meio do setor (±22,5°). O ângulo usa a posição física da roda.
+  function wheelAngle(n) { return POS[n] * DEG_PER_POS; }
+  function sectorOf(n) {
+    var angle = wheelAngle(n);
+    for (var i = 0; i < SECTORS.length; i++) {
+      var name = SECTORS[i];
+      var d = Math.abs(angle - SECTOR_CENTERS[name]);
+      d = Math.min(d, 360 - d);
+      if (d <= HALF_LIMIT_DEG + 1e-9) return name;
+    }
+    return null;
+  }
+  function isValid(n, r) { return sectorOf(r) !== null; }
 
   function colorOf(n) { return n === 0 ? 'green' : (REDS.indexOf(n) >= 0 ? 'red' : 'black'); }
 
@@ -51,28 +67,35 @@
   function usedCount(state) { return OPS.length - state.remaining.length; }
 
   /**
-   * Processa um número selecionado. Função pura: devolve novo estado e o resultado da jogada.
-   * - Se o ciclo anterior terminou (0 operações restantes), inicia automaticamente o próximo.
-   * - Consome operações até obter três resultados válidos (±45°) ou acabarem as operações do ciclo.
-   * - Operação descartada por ângulo também é consumida. Nunca repete, nunca amplia o ângulo.
+   * Produz um resultado em cada setor A/B/C. Cada operação é consumida uma única vez
+   * no ciclo; resultados fora das janelas ou repetidos no mesmo setor são descartados.
    */
   function play(state, n, rnd) {
     rnd = rnd || Math.random;
     var st = state.remaining.length === 0 ? newCycle(state.cycle + 1, rnd) : state;
     var remaining = st.remaining.slice();
-    var picks = [], discarded = [];
+    var picks = [], discarded = [], filled = {};
     while (picks.length < NEEDED && remaining.length > 0) {
       var op = remaining.shift();
       var res = calc(n, op);
       var deg = angularDistance(n, res);
-      var item = { op: op, result: res, deg: deg };
-      if (isValid(n, res)) picks.push(item); else discarded.push(item);
+      var sector = sectorOf(res);
+      var item = { op: op, result: res, deg: deg, sector: sector };
+      if (sector && !filled[sector]) {
+        picks.push(item);
+        filled[sector] = true;
+      } else {
+        item.reason = sector ? 'setor já preenchido' : 'fora das janelas de 45°';
+        discarded.push(item);
+      }
     }
+    picks.sort(function (a, b) { return SECTORS.indexOf(a.sector) - SECTORS.indexOf(b.sector); });
     return {
       state: { cycle: st.cycle, remaining: remaining },
       play: {
         n: n, cycle: st.cycle, picks: picks, discarded: discarded,
-        ok: picks.length === NEEDED, usedAfter: OPS.length - remaining.length
+        ok: picks.length === NEEDED, usedAfter: OPS.length - remaining.length,
+        missingSectors: SECTORS.filter(function (s) { return !filled[s]; })
       }
     };
   }
@@ -122,9 +145,9 @@
   }
 
   return {
-    ORDER: ORDER, OPS: OPS, SIZE: SIZE, DEG_PER_POS: DEG_PER_POS, LIMIT_DEG: LIMIT_DEG, NEEDED: NEEDED,
+    ORDER: ORDER, OPS: OPS, SIZE: SIZE, DEG_PER_POS: DEG_PER_POS, LIMIT_DEG: LIMIT_DEG, HALF_LIMIT_DEG: HALF_LIMIT_DEG, SECTOR_CENTERS: SECTOR_CENTERS, SECTORS: SECTORS, NEEDED: NEEDED,
     STORAGE_KEY: STORAGE_KEY, POS: POS,
-    mod37: mod37, calc: calc, angularDistance: angularDistance, isValid: isValid, colorOf: colorOf,
+    mod37: mod37, calc: calc, angularDistance: angularDistance, wheelAngle: wheelAngle, sectorOf: sectorOf, isValid: isValid, colorOf: colorOf,
     shuffle: shuffle, newCycle: newCycle, usedCount: usedCount, play: play,
     emptyData: emptyData, load: load, save: save, select: select, undo: undo, restartCycle: restartCycle
   };
