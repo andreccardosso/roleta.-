@@ -48,9 +48,9 @@ Para o número selecionado (n) e uma subtração (s), calcular o resultado cícl
 
 Assim, resultados negativos voltam ao intervalo de 0 a 36. Exemplo: `5 - 10 = -5`; no ciclo de 37 números, o resultado é `32`.
 
-## Regra do ângulo de ±45°
+## Regra do ângulo de 45° na roda completa de 360°
 
-A referência angular é o número que a pessoa tocou, não o centro de um cálculo intermediário.
+O limite é de **45 graus de distância angular** entre o número tocado e cada resultado, medido sobre a circunferência completa de 360° da roleta. Não há divisão em três setores de 120°. A distância é calculada nos dois sentidos e sempre se escolhe o menor arco; portanto, um resultado a até 45° do número de entrada é aceito.
 
 1. Encontrar a posição do número tocado na ordem física da roda.
 2. Encontrar a posição do resultado da subtração na mesma ordem.
