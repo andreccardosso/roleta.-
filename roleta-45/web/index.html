@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b0b0f">
-<title>ROULETA 45°</title>
+<title>ROULETA · 120°</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="app">
   <header class="top">
-    <h1>ROULETA <span>45°</span></h1>
+    <h1>ROULETA <span>120°</span></h1>
     <div class="stats" aria-live="polite">
       <div><small>Último</small><b id="last">—</b></div>
-      <div><small>Operações</small><b id="used">0/10</b></div>
-      <div><small>Ciclo</small><b id="cycle">1</b></div>
+      
+      
     </div>
   </header>
-  <p class="rule">Ângulo máximo de 45° em relação ao número tocado, medido na roda completa de 360°.</p>
+  <p class="rule">Divisão fixa da roleta europeia em três arcos de 120°, a partir do número selecionado.</p>
 
   <section id="results" class="results" aria-live="polite">
     <div class="card empty">Toque no número que acabou de sair</div>
@@ -28,7 +28,6 @@
 
   <section class="actions">
     <button id="undo" type="button">↶ Desfazer</button>
-    <button id="restart" type="button">⟳ Novo ciclo</button>
   </section>
 
   <section class="hist">
@@ -36,7 +35,7 @@
     <ol id="history"></ol>
   </section>
 
-  <p class="foot">Ferramenta de cálculo e organização de palpites. Não prevê resultados nem aumenta a probabilidade de ganhar.</p>
+  <p class="foot">Cálculo geométrico da posição na roleta. Não prevê resultados nem altera as probabilidades.</p>
 </main>
 <script src="logic.js"></script>
 <script src="app.js"></script>
