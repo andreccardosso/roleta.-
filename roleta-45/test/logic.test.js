@@ -7,5 +7,6 @@ test('ajuste pode ser positivo ou negativo',()=>{assert.equal(R.calculate(25,4).
 test('converte resultado inteiro para faixa europeia 0..36 por módulo 37',()=>{for(let n=0;n<=36;n++){const x=R.calculate(n,5);assert.ok(x.result>=0&&x.result<=36);}});
 test('painel aceita somente entradas 0 a 36',()=>{assert.throws(()=>R.calculate(37,5));assert.throws(()=>R.calculate(-1,5));});
 test('ajuste e histórico persistem ao reabrir',()=>{const s=storage();let d=R.setAdjustment(R.load(s),7);d=R.select(d,25);R.save(s,d);const reopened=R.load(s);assert.equal(reopened.adjustment,7);assert.equal(reopened.history[0].input,25);});
+test('mais e menos recalculam imediatamente o último resultado e todo o histórico',()=>{let d=R.select(R.load(storage()),16);assert.equal(d.history[0].result,23);d=R.setAdjustment(d,6);assert.equal(d.history[0].result,22);d=R.setAdjustment(d,7);assert.equal(d.history[0].result,21);d=R.setAdjustment(d,4);assert.equal(d.history[0].result,24);});
 test('desfazer remove apenas o último cálculo e mantém ajuste',()=>{let d=R.select(R.setAdjustment(R.load(storage()),6),25);d=R.select(d,20);d=R.undo(d);assert.equal(d.history.length,1);assert.equal(d.adjustment,6);});
 test('limpar histórico mantém ajuste',()=>{let d=R.select(R.setAdjustment(R.load(storage()),9),25);d=R.clear(d);assert.equal(d.history.length,0);assert.equal(d.adjustment,9);});
