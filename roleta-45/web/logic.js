@@ -1,4 +1,4 @@
-/* Roleta 45 — calculadora de fórmula configurável. */
+'use strict';
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.Roleta45=factory();})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 var KEY='roleta45:formula:v1',DEFAULT_ADJUSTMENT=5;
@@ -12,7 +12,7 @@ function calculate(n,adjustment){
 function load(storage){try{var x=JSON.parse(storage.getItem(KEY)||'null');if(x&&Number.isInteger(x.adjustment))return {adjustment:x.adjustment,history:Array.isArray(x.history)?x.history:[]};}catch(e){}return {adjustment:DEFAULT_ADJUSTMENT,history:[]};}
 function save(storage,data){try{storage.setItem(KEY,JSON.stringify(data));return true;}catch(e){return false;}}
 function select(data,n){return {adjustment:data.adjustment,history:data.history.concat([calculate(n,data.adjustment)]).slice(-500)};}
-function setAdjustment(data,value){return {adjustment:value,history:data.history};}
+function setAdjustment(data,value){return {adjustment:value,history:data.history.map(function(item){return calculate(item.input,value);})};}
 function undo(data){return data.history.length?{adjustment:data.adjustment,history:data.history.slice(0,-1)}:data;}
 function clear(data){return {adjustment:data.adjustment,history:[]};}
 function colorOf(n){var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];return n===0?'green':reds.indexOf(n)>=0?'red':'black';}
