@@ -1,9 +1,9 @@
-/* ROULETA — divisão matemática da roda em três arcos de 120°. */
+/* ROULETA — A é o número selecionado (0°); B e C são as posições de 120° e 240°. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.Roleta45=factory();})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 var ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
-var SIZE=ORDER.length,STEP_DEG=360/SIZE,TARGETS=[120,240,360],OFFSETS=TARGETS.map(function(d){return Math.round(d/STEP_DEG);});
-var REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36],STORAGE_KEY='roleta45:v2',HISTORY_MAX=500,POS={};
+var SIZE=ORDER.length,STEP_DEG=360/SIZE,TARGETS=[0,120,240],OFFSETS=TARGETS.map(function(d){return Math.round(d/STEP_DEG);});
+var REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36],STORAGE_KEY='roleta45:v3',HISTORY_MAX=500,POS={};
 ORDER.forEach(function(n,i){POS[n]=i;});
 function mod(x,m){return((x%m)+m)%m;}
 function colorOf(n){return n===0?'green':(REDS.indexOf(n)>=0?'red':'black');}
