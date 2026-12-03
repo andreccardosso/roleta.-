@@ -15,20 +15,25 @@ function render(){
  $('adjust-value').textContent=(data.adjustment>=0?'+':'')+data.adjustment;
  var last=data.history.length?data.history[data.history.length-1]:null;
  $('last').textContent=last?last.input:'—';$('undo').disabled=!data.history.length;
- results.textContent='';Object.keys(btns).forEach(function(k){btns[k].classList.remove('sel','hit');});
+ results.textContent='';Object.keys(btns).forEach(function(k){btns[k].classList.remove('sel','hit','hit-next');});
  if(!last){results.appendChild(el('div','card empty','Toque no número que acabou de sair'));}
  else{
-  btns[last.input].classList.add('sel');btns[last.result].classList.add('hit');
+  btns[last.input].classList.add('sel');btns[last.result].classList.add('hit');btns[last.nextResult].classList.add('hit-next');
   var c=el('div','card result-card');
-  c.appendChild(el('div','calculation','4,5 ÷ 2 − 15 − '+last.input+' '+(last.adjustment>=0?'+ ':'− ')+Math.abs(last.adjustment)));
+  c.appendChild(el('div','calculation','Fórmula: 4,5 ÷ 2 − 15 − '+last.input+' '+(last.adjustment>=0?'+ ':'− ')+Math.abs(last.adjustment)));
+  c.appendChild(el('div','op','1ª aplicação da fórmula'));
   c.appendChild(el('div','num '+R.colorOf(last.result),String(last.result)));
-  c.appendChild(el('div','op','Número calculado'));
-  c.appendChild(el('div','deg','Valor absoluto, casas decimais descartadas; conversão módulo 37'));
+  c.appendChild(el('div','deg','Primeiro resultado'));
+  c.appendChild(el('div','calculation','Agora a fórmula é aplicada novamente usando '+last.result+' como entrada, com o mesmo ajuste '+(last.adjustment>=0?'+':'')+last.adjustment));
+  c.appendChild(el('div','op','2ª aplicação automática'));
+  c.appendChild(el('div','num '+R.colorOf(last.nextResult),String(last.nextResult)));
+  c.appendChild(el('div','deg','Segundo resultado'));
+  c.appendChild(el('div','deg','Em cada etapa: valor absoluto, casas decimais descartadas e conversão módulo 37'));
   results.appendChild(c);
  }
  $('hcount').textContent=data.history.length?'('+data.history.length+')':'';
  hist.textContent='';
- data.history.slice(-40).reverse().forEach(function(x){var li=el('li');li.appendChild(el('b',null,String(x.input)));li.appendChild(document.createTextNode(' → '+x.result+' · ajuste '+(x.adjustment>=0?'+':'')+x.adjustment));hist.appendChild(li);});
+ data.history.slice(-40).reverse().forEach(function(x){var li=el('li');li.appendChild(el('b',null,String(x.input)));li.appendChild(document.createTextNode(' → '+x.result+' → '+x.nextResult+' · ajuste '+(x.adjustment>=0?'+':'')+x.adjustment));hist.appendChild(li);});
 }
 $('undo').addEventListener('click',function(){data=R.undo(data);persist();render();});
 $('restart').addEventListener('click',function(){if(!window.confirm('Limpar o histórico de cálculos? O ajuste será mantido.'))return;data=R.clear(data);persist();render();});
