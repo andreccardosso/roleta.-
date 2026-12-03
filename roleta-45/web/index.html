@@ -11,17 +11,13 @@
 <main id="app">
 <header class="top">
 <h1>ROULETA <span>45°</span></h1>
-<div class="stats"><div><small>Último</small><b id="last">—</b></div><div><small>Ajuste</small><b id="adjustment">+5</b></div></div>
+<div class="stats"><div><small>Último</small><b id="last">—</b></div><div><small>Incremento fixo</small><b>+5</b></div></div>
 </header>
 <section class="formula">
 <h2>Fórmula de cálculo</h2>
 <p>4,5 ÷ 2 − 15 − número + ajuste</p>
-<div class="adjust-controls">
-<button id="minus" type="button" aria-label="Diminuir ajuste">−</button>
-<strong id="adjust-value">+5</strong>
-<button id="plus" type="button" aria-label="Aumentar ajuste">+</button>
-</div>
-<small>O ajuste fica salvo até você alterá-lo.</small>
+<strong class="fixed-adjustment">+5</strong>
+<small>Incremento fixo de +5 por rodada: +5, +10, +15, +20...</small>
 </section>
 <section id="results" class="results" aria-live="polite"><div class="card empty">Toque no número que acabou de sair</div></section>
 <section id="board" class="board" aria-label="Painel da roleta europeia"></section>
