@@ -9,36 +9,25 @@
 </head>
 <body>
 <main id="app">
-  <header class="top">
-    <h1>ROULETA <span>45°</span></h1>
-    <div class="stats" aria-live="polite">
-      <div><small>Último</small><b id="last">—</b></div>
-      <div><small>Operações</small><b id="used">0/10</b></div>
-      <div><small>Ciclo</small><b id="cycle">1</b></div>
-    </div>
-  </header>
-  <p class="rule">Ângulo máximo de 45° em relação ao número tocado, medido na roda completa de 360°.</p>
-
-  <section id="results" class="results" aria-live="polite">
-    <div class="card empty">Toque no número que acabou de sair</div>
-  </section>
-  <p id="msg" class="msg" hidden></p>
-
-  <section id="board" class="board" aria-label="Painel da roleta europeia"></section>
-
-  <section class="actions">
-    <button id="undo" type="button">↶ Desfazer</button>
-    <button id="restart" type="button">⟳ Novo ciclo</button>
-  </section>
-
-  <section class="hist">
-    <h2>Histórico <small id="hcount"></small></h2>
-    <ol id="history"></ol>
-  </section>
-
-  <p class="foot">Ferramenta de cálculo e organização de palpites. Não prevê resultados nem aumenta a probabilidade de ganhar.</p>
+<header class="top">
+<h1>ROULETA <span>45°</span></h1>
+<div class="stats"><div><small>Último</small><b id="last">—</b></div><div><small>Ajuste</small><b id="adjustment">+5</b></div></div>
+</header>
+<section class="formula">
+<h2>Fórmula de cálculo</h2>
+<p>4,5 ÷ 2 − 15 − número + ajuste</p>
+<div class="adjust-controls">
+<button id="minus" type="button" aria-label="Diminuir ajuste">−</button>
+<strong id="adjust-value">+5</strong>
+<button id="plus" type="button" aria-label="Aumentar ajuste">+</button>
+</div>
+<small>O ajuste fica salvo até você alterá-lo.</small>
+</section>
+<section id="results" class="results" aria-live="polite"><div class="card empty">Toque no número que acabou de sair</div></section>
+<section id="board" class="board" aria-label="Painel da roleta europeia"></section>
+<section class="actions"><button id="undo" type="button">↶ Desfazer</button><button id="restart" type="button">⟳ Limpar histórico</button></section>
+<section class="hist"><h2>Histórico <small id="hcount"></small></h2><ol id="history"></ol></section>
+<p class="foot">Calculadora de fórmula configurável. Resultados são cálculos matemáticos, não previsões de roleta.</p>
 </main>
-<script src="logic.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="logic.js"></script><script src="app.js"></script>
+</body></html>
