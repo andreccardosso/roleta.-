@@ -1,10 +1,25 @@
 # ROULETA 45°
 
-Painel europeu 0–36 para tela dividida no Android. Toque no número que saiu: o app calcula sozinho três referências (três subtrações diferentes das dez permitidas), cada uma validada em ±45° pela posição física na roda.
+Calculadora de fórmula para a roleta europeia, com painel de 0 a 36 e ajuste configurável.
 
+## Regra atual
+
+Ao tocar em um número N, calcula:
+
+`4,5 ÷ 2 − 15 − N + ajuste`
+
+- Ajuste inicial: **+5**.
+- Os botões **+** e **−** alteram o ajuste em uma unidade.
+- O ajuste fica salvo no aparelho e é aplicado a todos os números seguintes.
+- O aplicativo considera o valor absoluto, descarta as casas decimais e converte o inteiro para a faixa 0–36 por módulo 37.
+- Histórico, desfazer e persistência local permanecem disponíveis.
+
+Exemplo: entrada 25 com ajuste +5 → `4,5 ÷ 2 − 15 − 25 + 5 = −32,75` → valor inteiro absoluto 32 → resultado 32.
+
+## Uso e testes
+
+- Abrir no navegador: `web/index.html`
 - Testes: `node --test roleta-45/test/logic.test.js`
-- Rodar no navegador: abrir `web/index.html`
-- APK: Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (APK debug, instalável; Android 8.0+)
+- APK: Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (Android 8.0+)
 
-Especificação completa: [`../docs/ROULETA-45.md`](../docs/ROULETA-45.md).
-Ferramenta de cálculo e organização de palpites; não prevê resultados nem aumenta a probabilidade de ganhar.
+A aplicação anterior `y-roulette/` permanece preservada.
