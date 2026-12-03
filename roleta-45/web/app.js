@@ -8,12 +8,7 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function signed(n){return (n>=0?'+':'')+n;}
 for(var n=0;n<=36;n++)(function(n){var b=el('button','n '+R.colorOf(n),String(n));b.type='button';b.setAttribute('aria-label','Número '+n);b.addEventListener('click',function(){data=R.select(data,n);persist();render();});btns[n]=b;board.appendChild(b);})(n);
 function persist(){R.save(store,data);}
-function changeAdjustment(delta){data=R.setAdjustment(data,data.adjustment+delta);persist();render();}
-$('minus').addEventListener('click',function(){changeAdjustment(-1);});
-$('plus').addEventListener('click',function(){changeAdjustment(1);});
 function render(){
- $('adjustment').textContent=signed(data.adjustment);
- $('adjust-value').textContent=signed(data.adjustment);
  var last=data.history.length?data.history[data.history.length-1]:null;
  $('last').textContent=last?last.input:'—';$('undo').disabled=!data.history.length;
  results.textContent='';Object.keys(btns).forEach(function(k){btns[k].classList.remove('sel','hit','hit-next');});
@@ -25,7 +20,7 @@ function render(){
   c.appendChild(el('div','op','Rodada '+data.history.length+' · ajuste aplicado '+signed(last.adjustment)));
   c.appendChild(el('div','num '+R.colorOf(last.result),String(last.result)));
   c.appendChild(el('div','deg','Resultado desta rodada'));
-  c.appendChild(el('div','deg','O ajuste configurado é multiplicado pelo número da rodada. Ex.: base +5 → +5, +10, +15...'));
+  c.appendChild(el('div','deg','Incremento fixo +5 por rodada: +5, +10, +15, +20...'));
   c.appendChild(el('div','deg','Valor absoluto, casas decimais descartadas e conversão módulo 37.'));
   results.appendChild(c);
  }
@@ -34,6 +29,6 @@ function render(){
  data.history.slice(-40).reverse().forEach(function(x,index){var round=data.history.length-index;var li=el('li');li.appendChild(el('b',null,String(x.input)));li.appendChild(document.createTextNode(' → '+x.result+' · rodada '+round+' · ajuste '+signed(x.adjustment)));hist.appendChild(li);});
 }
 $('undo').addEventListener('click',function(){data=R.undo(data);persist();render();});
-$('restart').addEventListener('click',function(){if(!window.confirm('Limpar o histórico de cálculos? O ajuste será mantido.'))return;data=R.clear(data);persist();render();});
+$('restart').addEventListener('click',function(){if(!window.confirm('Limpar o histórico de cálculos? O incremento fixo +5 será mantido.'))return;data=R.clear(data);persist();render();});
 persist();render();
 })();
