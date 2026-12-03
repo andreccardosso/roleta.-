@@ -7,7 +7,7 @@ var data=R.load(store),$=function(id){return document.getElementById(id);},board
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 for(var n=0;n<=36;n++)(function(n){var b=el('button','n '+R.colorOf(n),String(n));b.type='button';b.setAttribute('aria-label','Número '+n);b.addEventListener('click',function(){data=R.select(data,n);persist();render();});btns[n]=b;board.appendChild(b);})(n);
 function persist(){R.save(store,data);}
-function changeAdjustment(delta){data=R.setAdjustment(data.adjustment+delta);persist();render();}
+function changeAdjustment(delta){data=R.setAdjustment(data,data.adjustment+delta);persist();render();}
 $('minus').addEventListener('click',function(){changeAdjustment(-1);});
 $('plus').addEventListener('click',function(){changeAdjustment(1);});
 function render(){
