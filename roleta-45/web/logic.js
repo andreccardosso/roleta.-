@@ -10,24 +10,30 @@ function calculate(n,adjustment){
  return {input:n,adjustment:adjustment,raw:raw,integer:magnitude,result:mod37(magnitude)};
 }
 function makeEntry(n,adjustment){return calculate(n,adjustment);}
-function effectiveAdjustment(baseAdjustment,roundIndex){return DEFAULT_ADJUSTMENT*(roundIndex+1);}
-function normalizeEntry(item,baseAdjustment,index){return makeEntry(item.input,effectiveAdjustment(DEFAULT_ADJUSTMENT,index));}
+function effectiveAdjustment(baseAdjustment,roundIndex){return baseAdjustment*(roundIndex+1);}
+function normalizeEntry(item,baseAdjustment,index){return makeEntry(item.input,effectiveAdjustment(baseAdjustment,index));}
 function load(storage){
  try{
   var x=JSON.parse(storage.getItem(KEY)||'null');
-  if(x&&Array.isArray(x.history))return {adjustment:DEFAULT_ADJUSTMENT,history:x.history.map(function(item,index){return normalizeEntry(item,DEFAULT_ADJUSTMENT,index);})};
+  if(x&&Array.isArray(x.history)){
+   var adjustment=Number.isInteger(x.adjustment)?x.adjustment:DEFAULT_ADJUSTMENT;
+   return {adjustment:adjustment,history:x.history.map(function(item,index){return normalizeEntry(item,adjustment,index);})};
+  }
  }catch(e){}
  return {adjustment:DEFAULT_ADJUSTMENT,history:[]};
 }
-function save(storage,data){try{storage.setItem(KEY,JSON.stringify({adjustment:DEFAULT_ADJUSTMENT,history:data.history}));return true;}catch(e){return false;}}
+function save(storage,data){try{storage.setItem(KEY,JSON.stringify({adjustment:data.adjustment,history:data.history}));return true;}catch(e){return false;}}
 function select(data,n){
  var roundIndex=data.history.length;
- var adjustment=effectiveAdjustment(DEFAULT_ADJUSTMENT,roundIndex);
- return {adjustment:DEFAULT_ADJUSTMENT,history:data.history.concat([makeEntry(n,adjustment)]).slice(-500)};
+ var adjustment=effectiveAdjustment(data.adjustment,roundIndex);
+ return {adjustment:data.adjustment,history:data.history.concat([makeEntry(n,adjustment)]).slice(-500)};
 }
-function setAdjustment(data,value){return {adjustment:DEFAULT_ADJUSTMENT,history:data.history.map(function(item,index){return normalizeEntry(item,DEFAULT_ADJUSTMENT,index);})};}
-function undo(data){return data.history.length?{adjustment:DEFAULT_ADJUSTMENT,history:data.history.slice(0,-1)}:data;}
-function clear(data){return {adjustment:DEFAULT_ADJUSTMENT,history:[]};}
+function setAdjustment(data,value){
+ if(!Number.isInteger(value))return data;
+ return {adjustment:value,history:data.history.map(function(item,index){return normalizeEntry(item,value,index);})};
+}
+function undo(data){return data.history.length?{adjustment:data.adjustment,history:data.history.slice(0,-1)}:data;}
+function clear(data){return {adjustment:data.adjustment,history:[]};}
 function colorOf(n){var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];return n===0?'green':reds.indexOf(n)>=0?'red':'black';}
 return {KEY:KEY,DEFAULT_ADJUSTMENT:DEFAULT_ADJUSTMENT,mod37:mod37,calculate:calculate,makeEntry:makeEntry,effectiveAdjustment:effectiveAdjustment,load:load,save:save,select:select,setAdjustment:setAdjustment,undo:undo,clear:clear,colorOf:colorOf};
 });
