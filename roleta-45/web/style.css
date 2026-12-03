@@ -67,3 +67,19 @@ h1 span{color:var(--gold2)}
 .formula>small{display:block;color:var(--mut);font-size:10px;margin-top:5px}
 .result-card{grid-column:1/-1;min-height:125px}
 .calculation{font-size:14px;color:var(--gold2);font-weight:700}
+
+
+.race-section{margin-top:12px;background:var(--panel);border:1px solid #51451d;border-radius:12px;padding:9px}
+.race-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.race-heading h2{margin:0;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.race-heading small{color:var(--mut);font-size:10px}
+.race-heading>b{color:var(--gold2);font-size:12px;white-space:nowrap}
+.race-wrap{max-height:360px;overflow:auto;border-radius:8px}
+.race-table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.race-table th{position:sticky;top:0;background:#292718;color:var(--gold2);padding:6px 4px}
+.race-table td{padding:5px 4px;border-bottom:1px solid #30303a}
+.race-table td:first-child{color:var(--mut);width:15%}
+.race-pair{font-variant-numeric:tabular-nums;font-weight:700}
+.active-pair{color:var(--gold2)}
+.race-missing{margin:6px 0 0;text-align:center;color:var(--mut);font-size:10px}
+.reset-table{width:100%;margin-top:7px;min-height:36px;border:1px solid #51451d;border-radius:8px;background:#222116;color:var(--gold2);font-size:12px;font-weight:700}
