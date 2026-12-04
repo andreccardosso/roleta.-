@@ -23,6 +23,7 @@ function renderTable(){
  for(var k=0;k<=36;k++)if(R.findPartner(active,k)===null){missing=k;break;}
  $('race-missing').textContent=missing===null?'':('Número fora dos pares nesta conversão: '+missing);
 }
+function formatRaw(n){return (n<0?'−':'')+Math.abs(n).toFixed(2).replace('.',',');}
 function render(){
  var last=data.history.length?data.history[data.history.length-1]:null;
  $('last').textContent=last?last.input:'—';
@@ -35,17 +36,19 @@ function render(){
  else{
   btns[last.input].classList.add('sel');
   btns[last.result].classList.add('hit');
+  var normalRaw=4.5/2-15-last.input;
   var c=el('div','card result-card');
-  c.appendChild(el('div','calculation','Fórmula: 4,5 ÷ 2 − 15 − '+last.input+' '+(last.adjustment>=0?'+ ':'− ')+Math.abs(last.adjustment)));
-  c.appendChild(el('div','op','Resultado da fórmula: '+last.result+' (parte decimal descartada)'));
-  c.appendChild(el('div','deg','Tabela Race: '+last.input+' → '+last.convertedInput));
-  c.appendChild(el('div','num '+(last.connection===null?'black':R.colorOf(last.connection)),last.connection===null?'—':String(last.connection)));
-  c.appendChild(el('div','deg',last.connection===null?'Número convertido fora dos pares':'Conexão atual na Tabela Race'));
+  c.appendChild(el('div','calculation','Fórmula normal: 4,5 ÷ 2 − 15 − '+last.input+' = '+formatRaw(normalRaw)+' → '+last.normalMagnitude));
+  c.appendChild(el('div','calculation','Fórmula ajustada: 4,5 ÷ 2 − 15 − '+last.input+' '+(last.adjustment>=0?'+ ':'− ')+Math.abs(last.adjustment)+' = '+formatRaw(last.raw)+' → '+last.adjustedMagnitude));
+  c.appendChild(el('div','op','Diferença entre os resultados: '+last.difference));
+  c.appendChild(el('div','deg','NÚMERO DA JOGADA'));
+  c.appendChild(el('div','num '+R.colorOf(last.result),String(last.result)));
+  c.appendChild(el('div','deg','Consulta à Tabela Race: '+last.convertedInput+' → '+(last.connection===null?'sem par':last.connection)));
   results.appendChild(c);
  }
  $('hcount').textContent=data.history.length?'('+data.history.length+')':'';
  hist.textContent='';
- data.history.slice(-40).reverse().forEach(function(x,index){var round=data.history.length-index;var li=el('li');li.appendChild(el('b',null,String(x.input)));li.appendChild(document.createTextNode(' → fórmula '+x.result+' · Race '+x.convertedInput+' → '+(x.connection===null?'sem par':x.connection)+' · consulta '+round));hist.appendChild(li);});
+ data.history.slice(-40).reverse().forEach(function(x,index){var round=data.history.length-index;var li=el('li');li.appendChild(el('b',null,String(x.input)));li.appendChild(document.createTextNode(' · normal '+x.normalMagnitude+' · ajustada '+x.adjustedMagnitude+' · diferença '+x.difference+' · jogada '+x.result+' · par '+(x.connection===null?'sem par':x.connection)+' · consulta '+round));hist.appendChild(li);});
  renderTable();
 }
 $('minus').addEventListener('click',function(){changeAdjustment(-1);});
