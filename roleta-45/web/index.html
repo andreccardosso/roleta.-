@@ -16,12 +16,21 @@
 <section class="formula">
 <h2>Fórmula de cálculo</h2>
 <p>4,5 ÷ 2 − 15 − N + ajuste</p>
-<div class="settings-controls"><div class="adjust-group"><div class="control-label">Ajuste da fórmula</div><div class="adjust-controls">
-<button id="minus" type="button" aria-label="Diminuir ajuste">−</button>
-<strong id="adjust-value">+5</strong>
-<button id="plus" type="button" aria-label="Aumentar ajuste">+</button>
+<div class="settings-controls">
+ <div class="adjust-group">
+  <div class="control-label">Ajuste da fórmula</div>
+  <div class="adjust-controls">
+   <button id="minus" type="button" aria-label="Diminuir ajuste">−</button>
+   <strong id="adjust-value">+5</strong>
+   <button id="plus" type="button" aria-label="Aumentar ajuste">+</button>
+  </div>
+ </div>
+ <label class="zero-group" for="zero-value">
+  <span class="control-label">Quem é o zero?</span>
+  <input id="zero-value" type="number" min="0" max="36" inputmode="numeric" value="0" aria-label="Quem é o zero?">
+ </label>
 </div>
-<small>Use + e − para ajustar manualmente. O valor permanece igual nas próximas consultas; não aumenta sozinho por rodada.</small>
+<small>Use + e − para ajustar a fórmula. O zero converte a lista de cruzamentos automaticamente.</small>
 </section>
 <section id="results" class="results" aria-live="polite"><div class="card empty">Toque no número que acabou de sair</div></section>
 <section id="board" class="board" aria-label="Painel da roleta europeia"></section>
