@@ -1,3 +1,4 @@
+// APK Android usa esta mesma interface local e funciona offline.
 (function(){
 'use strict';
 var R=window.Roleta45,store=null,mem={};
