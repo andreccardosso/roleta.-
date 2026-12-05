@@ -28,7 +28,7 @@ function formatRaw(n){return (n<0?'−':'')+Math.abs(n).toFixed(2).replace('.','
 function render(){
  var last=data.history.length?data.history[data.history.length-1]:null;
  $('last').textContent=last?last.input:'—';
- $('adjustment').textContent=signed(data.adjustment);
+ $('adjustment').textContent=signed(data.adjustment);\n $('zero-value').value=String(data.zero);
  $('adjust-value').textContent=signed(data.adjustment);
  $('undo').disabled=!data.history.length;
  results.textContent='';
