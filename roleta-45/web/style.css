@@ -83,3 +83,14 @@ h1 span{color:var(--gold2)}
 .active-pair{color:var(--gold2)}
 .race-missing{margin:6px 0 0;text-align:center;color:var(--mut);font-size:10px}
 .reset-table{width:100%;margin-top:7px;min-height:36px;border:1px solid #51451d;border-radius:8px;background:#222116;color:var(--gold2);font-size:12px;font-weight:700}
+
+.settings-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.adjust-group,.zero-group{min-width:0}
+.control-label{display:block;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;font-weight:700}
+.adjust-controls{gap:10px}
+.adjust-controls button{width:42px;height:40px}
+.adjust-controls strong{min-width:48px;font-size:23px}
+.zero-group{display:block;text-align:left}
+.zero-group input{width:100%;height:40px;border:1px solid var(--gold);border-radius:10px;background:#242216;color:var(--gold2);font:700 21px system-ui;text-align:center;padding:0 8px;outline:none}
+.zero-group input:focus{box-shadow:0 0 0 2px #f3d77a55}
+@media(max-width:360px){.settings-controls{gap:6px}.adjust-controls{gap:6px}.adjust-controls button{width:36px}}
