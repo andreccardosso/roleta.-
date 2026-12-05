@@ -5,7 +5,7 @@ var KEY='roleta45:formula:v1',DEFAULT_ADJUSTMENT=5,DEFAULT_ZERO=0;
 var WHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 var ORIGINAL_PAIRS=[[28,21],[6,33],[19,9],[17,18],[22,4],[29,25],[12,2],[15,16],[35,8],[26,23],[24,0],[3,30],[32,5],[1,11],[36,14],[13,31],[7,27],[20,34]];
 function mod37(n){return ((n%37)+37)%37;}
-function convertNumber(n,zero){var ni=WHEEL.indexOf(n),zi=WHEEL.indexOf(zero);return mod37(ni-zi);}
+function convertNumber(n,zero){var ni=WHEEL.indexOf(n),zi=WHEEL.indexOf(zero);return WHEEL[mod37(ni-zi)];}
 function convertPairs(pairs,zero){return pairs.map(function(p){return [convertNumber(p[0],zero),convertNumber(p[1],zero)];});}
 function offsetForAdjustment(){return 0;}
 function shiftNumber(n,offset){return mod37(n+offset);}
@@ -25,7 +25,7 @@ function makeEntry(n,adjustment,activePairs){
 }
 function buildState(adjustment,zero,history){
  var pairs=convertPairs(ORIGINAL_PAIRS,zero);
- return {adjustment:adjustment,zero:zero,activeOffset:0,activePairs:pairs,history:(history||[]).map(function(item){return makeEntry(item.input,adjustment,pairs);})};
+ return {adjustment:adjustment,zero:zero,activeOffset:0,activePairs:pairs,history:(history||[]).map(function(item){return makeEntry(item.input,adjustment,pairs,zero);})};
 }
 function initialState(adjustment,history,zero){return buildState(adjustment,Number.isInteger(zero)&&zero>=0&&zero<=36?zero:DEFAULT_ZERO,history);}
 function load(storage){
@@ -33,7 +33,7 @@ function load(storage){
  return initialState(DEFAULT_ADJUSTMENT,[],DEFAULT_ZERO);
 }
 function save(storage,data){try{storage.setItem(KEY,JSON.stringify(data));return true;}catch(e){return false;}}
-function select(data,n){var entry=makeEntry(n,data.adjustment,data.activePairs);return {adjustment:data.adjustment,zero:data.zero,activeOffset:0,activePairs:data.activePairs,history:data.history.concat([entry]).slice(-500)};}
+function select(data,n){var entry=makeEntry(n,data.adjustment,data.activePairs,data.zero);return {adjustment:data.adjustment,zero:data.zero,activeOffset:0,activePairs:data.activePairs,history:data.history.concat([entry]).slice(-500)};}
 function setAdjustment(data,value){if(!Number.isInteger(value))return data;return buildState(value,data.zero,data.history);}
 function setZero(data,value){if(!Number.isInteger(value)||value<0||value>36)return data;return buildState(data.adjustment,value,data.history);}
 function undo(data){return data.history.length?{adjustment:data.adjustment,zero:data.zero,activeOffset:0,activePairs:data.activePairs,history:data.history.slice(0,-1)}:data;}
