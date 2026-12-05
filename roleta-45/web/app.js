@@ -28,7 +28,8 @@ function formatRaw(n){return (n<0?'−':'')+Math.abs(n).toFixed(2).replace('.','
 function render(){
  var last=data.history.length?data.history[data.history.length-1]:null;
  $('last').textContent=last?last.input:'—';
- $('adjustment').textContent=signed(data.adjustment);\n $('zero-value').value=String(data.zero);
+ $('adjustment').textContent=signed(data.adjustment); 
+ $('zero-value').value=String(data.zero);
  $('adjust-value').textContent=signed(data.adjustment);
  $('undo').disabled=!data.history.length;
  results.textContent='';
@@ -56,6 +57,7 @@ $('minus').addEventListener('click',function(){changeAdjustment(-1);});
 $('plus').addEventListener('click',function(){changeAdjustment(1);});
 $('undo').addEventListener('click',function(){data=R.undo(data);persist();render();});
 $('restart').addEventListener('click',function(){if(!window.confirm('Limpar o histórico? A tabela e o ajuste atuais serão mantidos.'))return;data=R.clear(data);persist();render();});
+$('zero-value').addEventListener('change',function(){var v=Number(this.value);if(!Number.isInteger(v)||v<0||v>36){this.value=String(data.zero);return;}data=R.setZero(data,v);persist();render();});
 $('reset-table').addEventListener('click',function(){if(!window.confirm('Restaurar a Tabela Race original e manter o ajuste atual?'))return;data=R.resetTable(data);persist();render();});
 persist();render();
 })();
