@@ -45,12 +45,19 @@ function render(){
   c.appendChild(el('div','op','Diferença entre os resultados: '+last.difference));
   c.appendChild(el('div','deg','NÚMERO DA JOGADA'));
   c.appendChild(el('div','num '+R.colorOf(last.result),String(last.result)));
-  c.appendChild(el('div','deg','Consulta à Tabela Race: '+last.convertedInput+' → '+(last.connection===null?'sem par':last.connection)));
-  if(last.connection!==null){
-   var halfA=Math.trunc(last.convertedInput/2),halfB=Math.trunc(last.connection/2);
-   c.appendChild(el('div','op','CRUZAMENTOS ÷ 2'));
-   c.appendChild(el('div','calculation',last.convertedInput+' ÷ 2 = '+halfA+'  |  '+last.connection+' ÷ 2 = '+halfB));
-   c.appendChild(el('div','num',halfA+'  /  '+halfB));
+  var originalPairs=R.getOriginalPairs(),pairIndex=-1;
+  for(var pi=0;pi<originalPairs.length;pi++){
+   if(originalPairs[pi][0]===last.result||originalPairs[pi][1]===last.result){pairIndex=pi;break;}
+  }
+  if(pairIndex>=0){
+   var normalPair=originalPairs[pairIndex],convertedPair=data.activePairs[pairIndex];
+   var halfPair=[Math.trunc(convertedPair[0]/2),Math.trunc(convertedPair[1]/2)];
+   var quarterPair=[Math.trunc(halfPair[0]/2),Math.trunc(halfPair[1]/2)];
+   var eightNumbers=normalPair.concat(convertedPair,halfPair,quarterPair);
+   c.appendChild(el('div','deg','LISTA DE 8 NÚMEROS'));
+   c.appendChild(el('div','num',eightNumbers.join(' - ')));
+  }else{
+   c.appendChild(el('div','deg','Consulta à Tabela Race: sem cruzamento'));
   }
   results.appendChild(c);
  }
