@@ -54,14 +54,15 @@ function render(){
    var halfPair=[Math.trunc(convertedPair[0]/2),Math.trunc(convertedPair[1]/2)];
    var quarterPair=[Math.trunc(halfPair[0]/2),Math.trunc(halfPair[1]/2)];
    var eightNumbers=normalPair.concat(convertedPair,halfPair,quarterPair);
-   // Elimina repetições avançando +1 até achar um número livre (0 a 36).
+   // Corrige repetições somente nas listas 1, 2 e 3 (seis primeiros números).
+   // A lista 4 (dois últimos números) permanece exatamente como calculada.
    var usedNumbers={};
-   eightNumbers=eightNumbers.map(function(value){
-    var candidate=value;
+   for(var ni=0;ni<6;ni++){
+    var candidate=eightNumbers[ni];
     while(usedNumbers[candidate])candidate=(candidate+1)%37;
+    eightNumbers[ni]=candidate;
     usedNumbers[candidate]=true;
-    return candidate;
-   });
+   }
    c.appendChild(el('div','deg','LISTA DE 8 NÚMEROS'));
    var sequence=el('div','number-sequence');
    eightNumbers.forEach(function(value,index){
