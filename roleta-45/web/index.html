@@ -4,74 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b0b0f">
-<title>ROULETA 45°</title>
+<meta name="description" content="Roleta 45 — análise por duas tabelas de posições iniciadas no 20.">
+<title>ROULETA 45</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="app">
 <header class="top">
-<h1>ROULETA <span>45°</span></h1>
-<div class="stats"><div><small>Último</small><b id="last">—</b></div><div><small>Ajuste</small><b id="adjustment">+5</b></div></div>
+ <h1>ROULETA <span>45</span></h1>
+ <p>Método das duas tabelas · início no 20</p>
 </header>
-<section class="formula">
-<h2>Fórmula de cálculo</h2>
-<p>4,5 ÷ 2 − 15 − N + ajuste</p>
-<div class="settings-controls">
- <div class="adjust-group">
-  <div class="control-label">Ajuste da fórmula</div>
-  <div class="adjust-controls">
-   <button id="minus" type="button" aria-label="Diminuir ajuste">−</button>
-   <strong id="adjust-value">+5</strong>
-   <button id="plus" type="button" aria-label="Aumentar ajuste">+</button>
+<section class="calculator" aria-labelledby="calc-title">
+ <h2 id="calc-title">Analisar dois números</h2>
+ <p class="intro">Digite os dois últimos números que saíram na roleta.</p>
+ <div class="inputs">
+  <label for="pair-first">Primeiro número<input id="pair-first" type="number" min="0" max="36" inputmode="numeric" placeholder="0 a 36"></label>
+  <label for="pair-second">Segundo número<input id="pair-second" type="number" min="0" max="36" inputmode="numeric" placeholder="0 a 36"></label>
+ </div>
+ <button id="pair-calculate" class="primary" type="button">CALCULAR AS DUAS DIREÇÕES</button>
+ <p id="pair-error" class="error" role="alert" hidden></p>
+ <div id="pair-output" class="output" aria-live="polite"><p class="empty">Aguardando os dois números.</p></div>
+ <div class="verify">
+  <label for="pair-result">Número que saiu agora</label>
+  <div class="verify-controls">
+   <input id="pair-result" type="number" min="0" max="36" inputmode="numeric" placeholder="0 a 36">
+   <button id="pair-check" type="button" disabled>CONFERIR</button>
   </div>
- </div>
- <label class="zero-group" for="zero-value">
-  <span class="control-label">Quem é o zero?</span>
-  <input id="zero-value" type="number" min="0" max="36" inputmode="numeric" value="0" aria-label="Quem é o zero?">
- </label>
-</div>
-<small>Use + e − para ajustar a fórmula. O zero converte a lista de cruzamentos automaticamente.</small>
-</section>
-<section class="pair-calculator" id="pair-calculator">
- <div class="pair-heading"><div><h2>Nova análise — tabelas a partir do 20</h2><p>Informe os dois últimos números. As posições são calculadas nas duas direções da roleta europeia.</p></div></div>
- <div class="pair-inputs">
-  <label>Primeiro número<input id="pair-first" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36"></label>
-  <label>Segundo número<input id="pair-second" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36"></label>
-  <button id="pair-calculate" class="pair-primary" type="button">Calcular as duas direções</button>
- </div>
- <p id="pair-error" class="pair-error" role="alert" hidden></p>
- <div id="pair-output" class="pair-output"><p class="pair-empty">Digite os dois números para ver as posições, a fórmula e as duas coberturas.</p></div>
- <div class="pair-verify">
-  <label for="pair-result">Número que saiu</label>
-  <input id="pair-result" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36">
-  <button id="pair-check" type="button" disabled>Conferir resultado</button>
   <p id="pair-check-message" aria-live="polite"></p>
  </div>
- <div class="pair-history">
-  <div class="pair-history-head"><h3>Histórico desta fórmula</h3><button id="pair-clear" type="button">Limpar</button></div>
-  <ol id="pair-history-list"><li class="pair-empty">Nenhuma rodada calculada.</li></ol>
- </div>
 </section>
-<section class="pair-tables" aria-label="Tabelas de posições iniciadas no número 20">
- <div class="pair-table-card"><h2>Tabela 1 — Horário</h2><div class="pair-table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-clockwise"></tbody></table></div></div>
- <div class="pair-table-card"><h2>Tabela 2 — Anti-horário</h2><div class="pair-table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-anticlockwise"></tbody></table></div></div>
+<section class="tables" aria-label="Tabelas de posições">
+ <article class="table-card">
+  <h2>Tabela 1 · Sentido horário</h2>
+  <div class="table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-clockwise"></tbody></table></div>
+ </article>
+ <article class="table-card">
+  <h2>Tabela 2 · Sentido anti-horário</h2>
+  <div class="table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-anticlockwise"></tbody></table></div>
+ </article>
 </section>
-<section id="results" class="results" aria-live="polite"><div class="card empty">Toque no número que acabou de sair</div></section>
-<section id="board" class="board" aria-label="Painel da roleta europeia"></section>
-<section class="race-section">
-<div class="race-heading"><div><h2>Tabela Race</h2><small>Pares originais, sem deslocamento pelo ajuste</small></div><b id="race-shift">0 posições</b></div>
-<div class="race-wrap">
-<table class="race-table">
-<thead><tr><th>Nº</th><th>Original</th><th>Consulta</th></tr></thead>
-<tbody id="race-body"></tbody>
-</table>
-</div>
-<p id="race-missing" class="race-missing"></p>
-<button id="reset-table" class="reset-table" type="button">Restaurar tabela original</button>
+<section class="history">
+ <div class="history-heading"><h2>Histórico das rodadas</h2><button id="pair-clear" type="button">Limpar</button></div>
+ <ol id="pair-history-list"><li class="empty">Nenhuma rodada registrada.</li></ol>
 </section>
-<section class="actions"><button id="undo" type="button">↶ Desfazer</button><button id="restart" type="button">⟳ Limpar histórico</button></section>
-<section class="hist"><h2>Histórico <small id="hcount"></small></h2><ol id="history"></ol></section>
-<p class="foot">Calculadora de fórmula e cruzamentos da Tabela Race. Resultados matemáticos não são previsões de roleta.</p>
+<p class="foot">Ferramenta experimental de cálculo. Os resultados não garantem acertos na roleta.</p>
 </main>
-<script src="logic.js"></script><script src="app.js"></script>
-</body></html>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
