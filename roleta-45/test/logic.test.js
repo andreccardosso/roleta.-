@@ -24,7 +24,7 @@ test('par 32–18 aplica truncamento e deslocamento nas tabelas',()=>{
  const x=R.calculatePair(32,18);
  assert.equal(x.clockwise.distance,28);assert.equal(x.clockwise.integer,-65);assert.equal(x.clockwise.steps,65);assert.equal(x.clockwise.center,24);
  assert.equal(x.anticlockwise.distance,9);assert.equal(x.anticlockwise.integer,-14);assert.equal(x.anticlockwise.steps,14);assert.equal(x.anticlockwise.center,30);
- assert.equal(R.verifyPairResult(x,6).clockwise,true);
+ assert.equal(R.verifyPairResult(x,6).anticlockwise,true);
 });
 test('cada cobertura tem 13 números únicos com centro na sétima posição',()=>{
  const x=R.calculatePair(15,31);
