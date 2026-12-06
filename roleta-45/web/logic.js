@@ -11,6 +11,18 @@ function offsetForAdjustment(){return 0;}
 function shiftNumber(n,offset){return mod37(n+offset);}
 function shiftPairs(pairs,offset){return pairs.map(function(pair){return [shiftNumber(pair[0],offset),shiftNumber(pair[1],offset)];});}
 function findPartner(pairs,n){for(var i=0;i<pairs.length;i++){if(pairs[i][0]===n)return pairs[i][1];if(pairs[i][1]===n)return pairs[i][0];}return null;}
+function fixLastRepeated(numbers){
+ var result=numbers.slice(),lastRepeatedIndex=-1;
+ for(var i=0;i<result.length;i++)if(result.indexOf(result[i])!==i)lastRepeatedIndex=i;
+ if(lastRepeatedIndex<0)return {numbers:result,adjustedIndex:-1};
+ var used=Object.create(null);
+ for(var j=0;j<result.length;j++)if(j!==lastRepeatedIndex)used[result[j]]=true;
+ var candidate=result[lastRepeatedIndex],attempts=0;
+ while(used[candidate]&&attempts<37){candidate=mod37(candidate+1);attempts++;}
+ if(attempts>=37)throw new Error('Não foi possível eliminar a repetição dos números.');
+ result[lastRepeatedIndex]=candidate;
+ return {numbers:result,adjustedIndex:lastRepeatedIndex};
+}
 function calculate(n,adjustment){
  if(!Number.isInteger(n)||n<0||n>36)throw new RangeError('Número deve estar entre 0 e 36');
  var normalRaw=4.5/2-15-n,adjustedRaw=normalRaw+adjustment;
@@ -41,5 +53,5 @@ function clear(data){return {adjustment:data.adjustment,zero:data.zero,activeOff
 function resetTable(data){return initialState(data.adjustment,[],data.zero);}
 function colorOf(n){var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];return n===0?'green':reds.indexOf(n)>=0?'red':'black';}
 function getOriginalPairs(){return ORIGINAL_PAIRS.map(function(pair){return pair.slice();});}
-return {KEY:KEY,DEFAULT_ADJUSTMENT:DEFAULT_ADJUSTMENT,DEFAULT_ZERO:DEFAULT_ZERO,WHEEL:WHEEL,ORIGINAL_PAIRS:ORIGINAL_PAIRS,mod37:mod37,offsetForAdjustment:offsetForAdjustment,shiftNumber:shiftNumber,shiftPairs:shiftPairs,convertNumber:convertNumber,convertPairs:convertPairs,findPartner:findPartner,calculate:calculate,makeEntry:makeEntry,load:load,save:save,select:select,setAdjustment:setAdjustment,setZero:setZero,undo:undo,clear:clear,resetTable:resetTable,colorOf:colorOf,getOriginalPairs:getOriginalPairs};
+return {KEY:KEY,DEFAULT_ADJUSTMENT:DEFAULT_ADJUSTMENT,DEFAULT_ZERO:DEFAULT_ZERO,WHEEL:WHEEL,ORIGINAL_PAIRS:ORIGINAL_PAIRS,mod37:mod37,offsetForAdjustment:offsetForAdjustment,shiftNumber:shiftNumber,shiftPairs:shiftPairs,convertNumber:convertNumber,convertPairs:convertPairs,findPartner:findPartner,fixLastRepeated:fixLastRepeated,calculate:calculate,makeEntry:makeEntry,load:load,save:save,select:select,setAdjustment:setAdjustment,setZero:setZero,undo:undo,clear:clear,resetTable:resetTable,colorOf:colorOf,getOriginalPairs:getOriginalPairs};
 });
