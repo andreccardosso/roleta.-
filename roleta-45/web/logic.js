@@ -12,16 +12,15 @@ function shiftNumber(n,offset){return mod37(n+offset);}
 function shiftPairs(pairs,offset){return pairs.map(function(pair){return [shiftNumber(pair[0],offset),shiftNumber(pair[1],offset)];});}
 function findPartner(pairs,n){for(var i=0;i<pairs.length;i++){if(pairs[i][0]===n)return pairs[i][1];if(pairs[i][1]===n)return pairs[i][0];}return null;}
 function fixLastRepeated(numbers){
- var result=numbers.slice(),lastRepeatedIndex=-1;
- for(var i=0;i<result.length;i++)if(result.indexOf(result[i])!==i)lastRepeatedIndex=i;
- if(lastRepeatedIndex<0)return {numbers:result,adjustedIndex:-1};
- var used=Object.create(null);
- for(var j=0;j<result.length;j++)if(j!==lastRepeatedIndex)used[result[j]]=true;
- var candidate=result[lastRepeatedIndex],attempts=0;
- while(used[candidate]&&attempts<37){candidate=mod37(candidate+1);attempts++;}
- if(attempts>=37)throw new Error('Não foi possível eliminar a repetição dos números.');
- result[lastRepeatedIndex]=candidate;
- return {numbers:result,adjustedIndex:lastRepeatedIndex};
+ var result=numbers.slice(),used=Object.create(null),adjustedIndices=[];
+ for(var i=0;i<result.length;i++){
+  var candidate=result[i],attempts=0;
+  while(used[candidate]&&attempts<37){candidate=mod37(candidate+1);attempts++;}
+  if(attempts>=37)throw new Error('Não foi possível eliminar todas as repetições dos números.');
+  if(candidate!==result[i]){result[i]=candidate;adjustedIndices.push(i);}
+  used[candidate]=true;
+ }
+ return {numbers:result,adjustedIndex:adjustedIndices.length?adjustedIndices[adjustedIndices.length-1]:-1,adjustedIndices:adjustedIndices};
 }
 function calculate(n,adjustment){
  if(!Number.isInteger(n)||n<0||n>36)throw new RangeError('Número deve estar entre 0 e 36');
