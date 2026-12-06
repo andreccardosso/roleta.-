@@ -46,6 +46,12 @@ function render(){
   c.appendChild(el('div','deg','NÚMERO DA JOGADA'));
   c.appendChild(el('div','num '+R.colorOf(last.result),String(last.result)));
   c.appendChild(el('div','deg','Consulta à Tabela Race: '+last.convertedInput+' → '+(last.connection===null?'sem par':last.connection)));
+  if(last.connection!==null){
+   var halfA=Math.trunc(last.convertedInput/2),halfB=Math.trunc(last.connection/2);
+   c.appendChild(el('div','op','CRUZAMENTOS ÷ 2'));
+   c.appendChild(el('div','calculation',last.convertedInput+' ÷ 2 = '+halfA+'  |  '+last.connection+' ÷ 2 = '+halfB));
+   c.appendChild(el('div','num',halfA+'  /  '+halfB));
+  }
   results.appendChild(c);
  }
  $('hcount').textContent=data.history.length?'('+data.history.length+')':'';
