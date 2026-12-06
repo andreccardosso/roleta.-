@@ -52,5 +52,33 @@ function clear(data){return {adjustment:data.adjustment,zero:data.zero,activeOff
 function resetTable(data){return initialState(data.adjustment,[],data.zero);}
 function colorOf(n){var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];return n===0?'green':reds.indexOf(n)>=0?'red':'black';}
 function getOriginalPairs(){return ORIGINAL_PAIRS.map(function(pair){return pair.slice();});}
-return {KEY:KEY,DEFAULT_ADJUSTMENT:DEFAULT_ADJUSTMENT,DEFAULT_ZERO:DEFAULT_ZERO,WHEEL:WHEEL,ORIGINAL_PAIRS:ORIGINAL_PAIRS,mod37:mod37,offsetForAdjustment:offsetForAdjustment,shiftNumber:shiftNumber,shiftPairs:shiftPairs,convertNumber:convertNumber,convertPairs:convertPairs,findPartner:findPartner,fixLastRepeated:fixLastRepeated,calculate:calculate,makeEntry:makeEntry,load:load,save:save,select:select,setAdjustment:setAdjustment,setZero:setZero,undo:undo,clear:clear,resetTable:resetTable,colorOf:colorOf,getOriginalPairs:getOriginalPairs};
+
+/* Tabelas de posição: ambas começam no 20, posição zero. */
+var TABLE_CLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start+i)]);return a;})();
+var TABLE_ANTICLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start-i)]);return a;})();
+function getPositionTables(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};}
+function coverageFor(center){
+ if(!Number.isInteger(center)||center<0||center>36)throw new RangeError('Número deve estar entre 0 e 36');
+ var at=WHEEL.indexOf(center),out=[];
+ for(var offset=-6;offset<=6;offset++)out.push(WHEEL[mod37(at+offset)]);
+ return out;
+}
+function calculateDirection(first,second,direction){
+ var table=direction==='clockwise'?TABLE_CLOCKWISE:TABLE_ANTICLOCKWISE;
+ var firstPosition=table.indexOf(first),secondPosition=table.indexOf(second);
+ var distance=mod37(secondPosition-firstPosition);
+ var raw=360/37/1-2.7*distance;
+ var integer=Math.trunc(raw),steps=Math.abs(integer);
+ var center=table[mod37(secondPosition+steps)];
+ return {direction:direction,firstPosition:firstPosition,secondPosition:secondPosition,distance:distance,raw:raw,integer:integer,steps:steps,center:center,coverage:coverageFor(center)};
+}
+function calculatePair(first,second){
+ if(!Number.isInteger(first)||first<0||first>36||!Number.isInteger(second)||second<0||second>36)throw new RangeError('Os dois números devem estar entre 0 e 36');
+ return {first:first,second:second,clockwise:calculateDirection(first,second,'clockwise'),anticlockwise:calculateDirection(first,second,'anticlockwise')};
+}
+function verifyPairResult(calculation,result){
+ if(!calculation||!Number.isInteger(result)||result<0||result>36)throw new RangeError('Resultado deve estar entre 0 e 36');
+ return {result:result,clockwise:calculation.clockwise.coverage.indexOf(result)!==-1,anticlockwise:calculation.anticlockwise.coverage.indexOf(result)!==-1};
+}
+return {KEY:KEY,DEFAULT_ADJUSTMENT:DEFAULT_ADJUSTMENT,DEFAULT_ZERO:DEFAULT_ZERO,WHEEL:WHEEL,ORIGINAL_PAIRS:ORIGINAL_PAIRS,mod37:mod37,offsetForAdjustment:offsetForAdjustment,shiftNumber:shiftNumber,shiftPairs:shiftPairs,convertNumber:convertNumber,convertPairs:convertPairs,findPartner:findPartner,fixLastRepeated:fixLastRepeated,calculate:calculate,makeEntry:makeEntry,load:load,save:save,select:select,setAdjustment:setAdjustment,setZero:setZero,undo:undo,clear:clear,resetTable:resetTable,colorOf:colorOf,getOriginalPairs:getOriginalPairs,getPositionTables:getPositionTables,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult};
 });
