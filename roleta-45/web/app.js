@@ -54,15 +54,20 @@ function render(){
    var halfPair=[Math.trunc(convertedPair[0]/2),Math.trunc(convertedPair[1]/2)];
    var quarterPair=[Math.trunc(halfPair[0]/2),Math.trunc(halfPair[1]/2)];
    var eightNumbers=normalPair.concat(convertedPair,halfPair,quarterPair);
-   // Listas 1, 2 e 3 ficam intactas. Só ajusta a Lista 4
-   // quando um dos seus números já apareceu antes ou se repete nela.
-   var usedNumbers={};
-   for(var ni=0;ni<6;ni++)usedNumbers[eightNumbers[ni]]=true;
-   for(var ni=6;ni<8;ni++){
-    var candidate=eightNumbers[ni];
+   // Mantém todos os números como calculados e altera somente
+   // a última ocorrência repetida da sequência de oito números.
+   var lastRepeatedIndex=-1;
+   for(var ni=0;ni<eightNumbers.length;ni++){
+    if(eightNumbers.indexOf(eightNumbers[ni])!==ni)lastRepeatedIndex=ni;
+   }
+   if(lastRepeatedIndex>=0){
+    var usedNumbers={};
+    for(var ni=0;ni<eightNumbers.length;ni++){
+     if(ni!==lastRepeatedIndex)usedNumbers[eightNumbers[ni]]=true;
+    }
+    var candidate=eightNumbers[lastRepeatedIndex];
     while(usedNumbers[candidate])candidate=(candidate+1)%37;
-    eightNumbers[ni]=candidate;
-    usedNumbers[candidate]=true;
+    eightNumbers[lastRepeatedIndex]=candidate;
    }
    c.appendChild(el('div','deg','LISTA DE 8 NÚMEROS'));
    var sequence=el('div','number-sequence');
