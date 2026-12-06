@@ -55,7 +55,11 @@ function render(){
    var quarterPair=[Math.trunc(halfPair[0]/2),Math.trunc(halfPair[1]/2)];
    var eightNumbers=normalPair.concat(convertedPair,halfPair,quarterPair);
    c.appendChild(el('div','deg','LISTA DE 8 NÚMEROS'));
-   c.appendChild(el('div','num',eightNumbers.join(' - ')));
+   var sequence=el('div','number-sequence');
+   eightNumbers.forEach(function(value,index){
+    sequence.appendChild(el('span','sequence-number',String(value)));
+   });
+   c.appendChild(sequence);
   }else{
    c.appendChild(el('div','deg','Consulta à Tabela Race: sem cruzamento'));
   }
