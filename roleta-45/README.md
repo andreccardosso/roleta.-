@@ -23,3 +23,18 @@ Exemplo: entrada 25 com ajuste +5 → `4,5 ÷ 2 − 15 − 25 + 5 = −32,75` �
 - APK: Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (Android 8.0+)
 
 A aplicação anterior `y-roulette/` permanece preservada.
+
+## Nova análise por duas tabelas (início no 20)
+
+A seção **Nova análise — tabelas a partir do 20** recebe dois números e consulta duas sequências de 37 posições:
+
+- Horário: começa em 20 e segue a ordem europeia.
+- Anti-horário: começa em 20 e percorre a ordem inversa.
+- A distância é calculada entre a posição do primeiro e a do segundo número em cada tabela, módulo 37.
+- Para cada direção, aplica: `360 ÷ 37 ÷ 1 − 2,7 × distância`.
+- Descarta as casas decimais por truncamento em direção a zero e usa o valor absoluto como quantidade de passos a partir do segundo número, no sentido da tabela.
+- O centro previsto é exibido com 6 vizinhos de cada lado (13 números no total).
+- O campo **Número que saiu** verifica automaticamente se o resultado está em cada cobertura.
+- Tabelas, cálculo, conferência e histórico ficam disponíveis offline no aparelho.
+
+O método é experimental e não garante resultados de roleta.
