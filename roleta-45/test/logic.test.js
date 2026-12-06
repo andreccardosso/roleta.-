@@ -40,3 +40,9 @@ test('cada cobertura tem 13 casas e o centro fica na sétima posição',()=>{
 test('validação de resultado só aceita número europeu de 0 a 36',()=>{
  const x=R.calculatePair(27,7);assert.throws(()=>R.verifyPairResult(x,37));assert.throws(()=>R.verifyPairResult(x,-1));
 });
+
+test('arquivo da interface web tem sintaxe JavaScript válida',()=>{
+ const fs=require('node:fs');const path=require('node:path');
+ const source=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
+ assert.doesNotThrow(()=>new Function(source));
+});
