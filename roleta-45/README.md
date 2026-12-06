@@ -1,40 +1,23 @@
-# ROULETA 45°
+# ROULETA 45
 
-Calculadora de fórmula para a roleta europeia, com painel de 0 a 36 e ajuste configurável.
+Aplicativo de análise experimental da roleta europeia usando exclusivamente duas tabelas de posições iniciadas no número 20.
 
-## Regra atual
+## Método único disponível
 
-Ao tocar em um número N, calcula:
+1. Informe os dois últimos números que saíram (0 a 36).
+2. O aplicativo localiza a posição de cada número nas duas tabelas.
+3. Calcula a distância entre as posições, módulo 37, no sentido horário e no anti-horário.
+4. Aplica separadamente a fórmula `360 ÷ 37 ÷ 1 − 2,7 × distância`.
+5. Descarta as casas decimais por truncamento em direção a zero e usa o valor absoluto como quantidade de passos a partir do segundo número, seguindo a direção da tabela.
+6. Mostra o centro previsto e seis vizinhos de cada lado (13 números em cada cobertura).
+7. Informe o resultado seguinte para conferir automaticamente as duas coberturas.
 
-`4,5 ÷ 2 − 15 − N + ajuste`
-
-- Ajuste inicial: **+5**.
-- Os botões **+** e **−** alteram o ajuste em uma unidade.
-- O ajuste fica salvo no aparelho e é aplicado a todos os números seguintes.
-- O aplicativo considera o valor absoluto, descarta as casas decimais e converte o inteiro para a faixa 0–36 por módulo 37.
-- Histórico, desfazer e persistência local permanecem disponíveis.
-
-Exemplo: entrada 25 com ajuste +5 → `4,5 ÷ 2 − 15 − 25 + 5 = −32,75` → valor inteiro absoluto 32 → resultado 32.
+As duas tabelas contêm os 37 números da roleta europeia, sem repetição, com o número 20 na posição zero. O histórico desta estratégia fica salvo localmente no aparelho.
 
 ## Uso e testes
 
 - Abrir no navegador: `web/index.html`
 - Testes: `node --test roleta-45/test/logic.test.js`
-- APK: Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (Android 8.0+)
+- APK: GitHub Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (Android 8.0+).
 
-A aplicação anterior `y-roulette/` permanece preservada.
-
-## Nova análise por duas tabelas (início no 20)
-
-A seção **Nova análise — tabelas a partir do 20** recebe dois números e consulta duas sequências de 37 posições:
-
-- Horário: começa em 20 e segue a ordem europeia.
-- Anti-horário: começa em 20 e percorre a ordem inversa.
-- A distância é calculada entre a posição do primeiro e a do segundo número em cada tabela, módulo 37.
-- Para cada direção, aplica: `360 ÷ 37 ÷ 1 − 2,7 × distância`.
-- Descarta as casas decimais por truncamento em direção a zero e usa o valor absoluto como quantidade de passos a partir do segundo número, no sentido da tabela.
-- O centro previsto é exibido com 6 vizinhos de cada lado (13 números no total).
-- O campo **Número que saiu** verifica automaticamente se o resultado está em cada cobertura.
-- Tabelas, cálculo, conferência e histórico ficam disponíveis offline no aparelho.
-
-O método é experimental e não garante resultados de roleta.
+A fórmula anterior, o painel antigo, a Tabela Race, os controles de ajuste e o zero configurável foram retirados desta versão do Roleta 45. O método é experimental e não garante resultados na roleta.
