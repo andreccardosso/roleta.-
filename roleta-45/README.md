@@ -20,4 +20,4 @@ As duas tabelas contêm os 37 números da roleta europeia, sem repetição, com 
 - Testes: `node --test roleta-45/test/logic.test.js`
 - APK: GitHub Actions → **Build ROULETA 45 APK** → artefato `roleta-45-debug` (Android 8.0+).
 
-A fórmula anterior, o painel antigo, a Tabela Race, os controles de ajuste e o zero configurável foram retirados desta versão do Roleta 45. O método é experimental e não garante resultados na roleta.
+A fórmula anterior, o painel antigo, a Tabela Race, os controles de ajuste e o zero configurável foram retirados desta versão do Roleta 45. O método é experimental e não garante resultados na roleta. A estratégia antiga não faz mais parte desta versão.
