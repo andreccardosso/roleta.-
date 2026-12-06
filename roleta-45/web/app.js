@@ -79,5 +79,81 @@ $('undo').addEventListener('click',function(){data=R.undo(data);persist();render
 $('restart').addEventListener('click',function(){if(!window.confirm('Limpar o histórico? A tabela e o ajuste atuais serão mantidos.'))return;data=R.clear(data);persist();render();});
 $('zero-value').addEventListener('change',function(){var v=Number(this.value);if(!Number.isInteger(v)||v<0||v>36){this.value=String(data.zero);return;}data=R.setZero(data,v);persist();render();});
 $('reset-table').addEventListener('click',function(){if(!window.confirm('Restaurar a Tabela Race original e manter o ajuste atual?'))return;data=R.resetTable(data);persist();render();});
+
+/* ===== Nova calculadora: tabelas horária e anti-horária a partir do 20 ===== */
+var pairKey='roleta45:pair-analysis:v1',pairHistory=[];
+try{var savedPairs=JSON.parse(store.getItem(pairKey)||'[]');if(Array.isArray(savedPairs))pairHistory=savedPairs;}catch(e){}
+var pairCurrent=pairHistory.length?pairHistory[pairHistory.length-1].calculation:null;
+function savePairHistory(){try{store.setItem(pairKey,JSON.stringify(pairHistory.slice(-100)));}catch(e){}}
+function pairFormat(n){return (n<0?'−':'')+Math.abs(n).toFixed(4).replace('.',',');}
+function pairDirectionCard(title,data){
+ var card=el('article','pair-result-card');
+ card.appendChild(el('h3',null,title));
+ card.appendChild(el('div','pair-meta','Posição do primeiro: '+data.firstPosition+' · posição do segundo: '+data.secondPosition+' · distância: '+data.distance));
+ card.appendChild(el('div','pair-formula','360 ÷ 37 ÷ 1 − 2,7 × '+data.distance+' = '+pairFormat(data.raw)));
+ card.appendChild(el('div','pair-meta','Inteiro sem decimais: '+data.integer+' · passos usados: '+data.steps));
+ var center=el('div','pair-center');center.appendChild(el('b',null,String(data.center)));center.appendChild(el('span',null,'Número previsto\n13 números na cobertura'));card.appendChild(center);
+ var zone=el('div','pair-coverage');
+ data.coverage.forEach(function(n,i){zone.appendChild(el('span',i===6?'center':'',String(n)));});
+ card.appendChild(zone);
+ return card;
+}
+function renderPairTables(){
+ var tables=R.getPositionTables();
+ [['pair-table-clockwise',tables.clockwise],['pair-table-anticlockwise',tables.anticlockwise]].forEach(function(pair){
+  var body=$(pair[0]);body.textContent='';
+  pair[1].forEach(function(n,i){var tr=el('tr');tr.appendChild(el('td',null,String(i)));tr.appendChild(el('td',null,String(n)));body.appendChild(tr);});
+ });
+}
+function renderPairOutput(calculation){
+ var out=$('pair-output');out.textContent='';
+ if(!calculation){out.appendChild(el('p','pair-empty','Digite os dois números para ver as posições, a fórmula e as duas coberturas.'));return;}
+ out.appendChild(pairDirectionCard('Sentido horário',calculation.clockwise));
+ out.appendChild(pairDirectionCard('Sentido anti-horário',calculation.anticlockwise));
+}
+function renderPairHistory(){
+ var list=$('pair-history-list');list.textContent='';
+ if(!pairHistory.length){list.appendChild(el('li','pair-empty','Nenhuma rodada calculada.'));return;}
+ pairHistory.slice(-25).reverse().forEach(function(item,index){
+  var li=el('li'),round=pairHistory.length-index;
+  li.appendChild(el('b',null,'#'+round+' · '+item.first+' – '+item.second));
+  if(item.result===null||item.result===undefined){li.appendChild(document.createTextNode(' · aguardando resultado'));}
+  else{
+   var hits=[];if(item.clockwiseHit)hits.push('horário');if(item.anticlockwiseHit)hits.push('anti-horário');
+   li.appendChild(document.createTextNode(' · saiu '+item.result+' · '+(hits.length?'bateu: '+hits.join(' e '):'não bateu nas coberturas')));
+  }
+  list.appendChild(li);
+ });
+}
+function calculatePairFromInputs(){
+ var first=Number($('pair-first').value),second=Number($('pair-second').value),err=$('pair-error');
+ err.hidden=true;err.textContent='';
+ if(!Number.isInteger(first)||first<0||first>36||!Number.isInteger(second)||second<0||second>36){err.textContent='Informe dois números inteiros de 0 a 36.';err.hidden=false;return;}
+ try{
+  pairCurrent=R.calculatePair(first,second);
+  pairHistory.push({first:first,second:second,calculation:pairCurrent,result:null,clockwiseHit:null,anticlockwiseHit:null});
+  pairHistory=pairHistory.slice(-100);savePairHistory();renderPairOutput(pairCurrent);renderPairHistory();
+  $('pair-result').value='';$('pair-check').disabled=false;$('pair-check-message').textContent='Aguardando o resultado da roleta.';$('pair-check-message').className='';
+ }catch(e){err.textContent=e.message||'Não foi possível calcular esse par.';err.hidden=false;}
+}
+$('pair-calculate').addEventListener('click',calculatePairFromInputs);
+['pair-first','pair-second'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calculatePairFromInputs();});});
+$('pair-check').addEventListener('click',function(){
+ var result=Number($('pair-result').value),message=$('pair-check-message');
+ if(!pairCurrent||!Number.isInteger(result)||result<0||result>36){message.textContent='Digite um resultado inteiro de 0 a 36.';message.className='bad';return;}
+ var checked=R.verifyPairResult(pairCurrent,result),last=pairHistory[pairHistory.length-1];
+ if(!last||last.calculation.first!==pairCurrent.first||last.calculation.second!==pairCurrent.second){message.textContent='Calcule novamente o par antes de conferir.';message.className='bad';return;}
+ last.result=result;last.clockwiseHit=checked.clockwise;last.anticlockwiseHit=checked.anticlockwise;savePairHistory();renderPairHistory();
+ if(checked.clockwise||checked.anticlockwise){
+  var hits=[];if(checked.clockwise)hits.push('horário');if(checked.anticlockwise)hits.push('anti-horário');
+  message.textContent='BATEU! Número '+result+' na cobertura '+hits.join(' e ')+'.';message.className='good';
+ }else{message.textContent='Não bateu em nenhuma das duas coberturas de 13 números.';message.className='bad';}
+});
+$('pair-clear').addEventListener('click',function(){
+ if(!window.confirm('Limpar o histórico desta fórmula?'))return;
+ pairHistory=[];pairCurrent=null;savePairHistory();renderPairOutput(null);renderPairHistory();$('pair-check').disabled=true;$('pair-check-message').textContent='';
+});
+renderPairTables();renderPairOutput(pairCurrent);renderPairHistory();$('pair-check').disabled=!pairCurrent;
+
 persist();render();
 })();
