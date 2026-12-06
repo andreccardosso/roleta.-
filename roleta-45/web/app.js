@@ -54,6 +54,14 @@ function render(){
    var halfPair=[Math.trunc(convertedPair[0]/2),Math.trunc(convertedPair[1]/2)];
    var quarterPair=[Math.trunc(halfPair[0]/2),Math.trunc(halfPair[1]/2)];
    var eightNumbers=normalPair.concat(convertedPair,halfPair,quarterPair);
+   // Elimina repetições avançando +1 até achar um número livre (0 a 36).
+   var usedNumbers={};
+   eightNumbers=eightNumbers.map(function(value){
+    var candidate=value;
+    while(usedNumbers[candidate])candidate=(candidate+1)%37;
+    usedNumbers[candidate]=true;
+    return candidate;
+   });
    c.appendChild(el('div','deg','LISTA DE 8 NÚMEROS'));
    var sequence=el('div','number-sequence');
    eightNumbers.forEach(function(value,index){
