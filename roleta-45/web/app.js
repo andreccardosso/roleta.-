@@ -126,9 +126,9 @@ function renderPairHistory(){
  });
 }
 function calculatePairFromInputs(){
- var first=Number($('pair-first').value),second=Number($('pair-second').value),err=$('pair-error');
+ var firstRaw=$('pair-first').value.trim(),secondRaw=$('pair-second').value.trim(),first=Number(firstRaw),second=Number(secondRaw),err=$('pair-error');
  err.hidden=true;err.textContent='';
- if(!Number.isInteger(first)||first<0||first>36||!Number.isInteger(second)||second<0||second>36){err.textContent='Informe dois números inteiros de 0 a 36.';err.hidden=false;return;}
+ if(firstRaw===''||secondRaw===''||!Number.isInteger(first)||first<0||first>36||!Number.isInteger(second)||second<0||second>36){err.textContent='Informe dois números inteiros de 0 a 36.';err.hidden=false;return;}
  try{
   pairCurrent=R.calculatePair(first,second);
   pairHistory.push({first:first,second:second,calculation:pairCurrent,result:null,clockwiseHit:null,anticlockwiseHit:null});
@@ -139,8 +139,8 @@ function calculatePairFromInputs(){
 $('pair-calculate').addEventListener('click',calculatePairFromInputs);
 ['pair-first','pair-second'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calculatePairFromInputs();});});
 $('pair-check').addEventListener('click',function(){
- var result=Number($('pair-result').value),message=$('pair-check-message');
- if(!pairCurrent||!Number.isInteger(result)||result<0||result>36){message.textContent='Digite um resultado inteiro de 0 a 36.';message.className='bad';return;}
+ var resultRaw=$('pair-result').value.trim(),result=Number(resultRaw),message=$('pair-check-message');
+ if(!pairCurrent||resultRaw===''||!Number.isInteger(result)||result<0||result>36){message.textContent='Digite um resultado inteiro de 0 a 36.';message.className='bad';return;}
  var checked=R.verifyPairResult(pairCurrent,result),last=pairHistory[pairHistory.length-1];
  if(!last||last.calculation.first!==pairCurrent.first||last.calculation.second!==pairCurrent.second){message.textContent='Calcule novamente o par antes de conferir.';message.className='bad';return;}
  last.result=result;last.clockwiseHit=checked.clockwise;last.anticlockwiseHit=checked.anticlockwise;savePairHistory();renderPairHistory();
