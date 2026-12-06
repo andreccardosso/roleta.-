@@ -32,6 +32,30 @@
 </div>
 <small>Use + e − para ajustar a fórmula. O zero converte a lista de cruzamentos automaticamente.</small>
 </section>
+<section class="pair-calculator" id="pair-calculator">
+ <div class="pair-heading"><div><h2>Nova análise — tabelas a partir do 20</h2><p>Informe os dois últimos números. As posições são calculadas nas duas direções da roleta europeia.</p></div></div>
+ <div class="pair-inputs">
+  <label>Primeiro número<input id="pair-first" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36"></label>
+  <label>Segundo número<input id="pair-second" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36"></label>
+  <button id="pair-calculate" class="pair-primary" type="button">Calcular as duas direções</button>
+ </div>
+ <p id="pair-error" class="pair-error" role="alert" hidden></p>
+ <div id="pair-output" class="pair-output"><p class="pair-empty">Digite os dois números para ver as posições, a fórmula e as duas coberturas.</p></div>
+ <div class="pair-verify">
+  <label for="pair-result">Número que saiu</label>
+  <input id="pair-result" type="number" min="0" max="36" inputmode="numeric" placeholder="0–36">
+  <button id="pair-check" type="button" disabled>Conferir resultado</button>
+  <p id="pair-check-message" aria-live="polite"></p>
+ </div>
+ <div class="pair-history">
+  <div class="pair-history-head"><h3>Histórico desta fórmula</h3><button id="pair-clear" type="button">Limpar</button></div>
+  <ol id="pair-history-list"><li class="pair-empty">Nenhuma rodada calculada.</li></ol>
+ </div>
+</section>
+<section class="pair-tables" aria-label="Tabelas de posições iniciadas no número 20">
+ <div class="pair-table-card"><h2>Tabela 1 — Horário</h2><div class="pair-table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-clockwise"></tbody></table></div></div>
+ <div class="pair-table-card"><h2>Tabela 2 — Anti-horário</h2><div class="pair-table-scroll"><table><thead><tr><th>Posição</th><th>Número</th></tr></thead><tbody id="pair-table-anticlockwise"></tbody></table></div></div>
+</section>
 <section id="results" class="results" aria-live="polite"><div class="card empty">Toque no número que acabou de sair</div></section>
 <section id="board" class="board" aria-label="Painel da roleta europeia"></section>
 <section class="race-section">
