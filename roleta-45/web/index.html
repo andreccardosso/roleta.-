@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b0b0f">
-<meta name="description" content="Roleta 45 — análise por duas tabelas e conversão Race 20 para 30.">
+<meta name="description" content="Roleta 45 — análise por duas tabelas e conversão configurável.">
 <title>ROULETA 45</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +12,7 @@
 <main id="app">
 <header class="top">
  <h1>ROULETA <span>45</span></h1>
- <p>Método das duas tabelas · início no 20</p>
+ <p>Método das duas tabelas · conversão configurável</p>
 </header>
 <section class="calculator" aria-labelledby="calc-title">
  <h2 id="calc-title">Analisar dois números</h2>
@@ -34,12 +34,25 @@
  </div>
 </section>
 <section class="race-conversion" aria-labelledby="race-title">
- <h2 id="race-title">Tabela Race · conversão 20 → 30</h2>
- <p class="race-intro">Começa no 20 e no 30; as duas sequências avançam no sentido horário, pareando as 37 posições.</p>
+ <h2 id="race-title">Conversor das listas de cruzamentos</h2>
+ <p class="race-intro">A roleta começa sem conversão. Escolha qual número original será alterado e em qual número ele vai se transformar. A ordem horária gera os outros 36 pares.</p>
+ <div class="wheel-order"><strong>Ordem oficial da roleta (37 números)</strong><p id="wheel-order"></p></div>
+ <div class="conversion-controls">
+  <label for="race-original">Qual número original?<select id="race-original"><option value="">Escolher número</option></select></label>
+  <label for="race-target">Vai passar a ser qual número?<select id="race-target"><option value="">Escolher destino</option></select></label>
+ </div>
+ <button id="race-apply" class="primary" type="button">GERAR CONVERSÃO</button>
+ <p id="race-message" class="race-message" aria-live="polite">Nenhuma conversão definida.</p>
+ <div class="race-list-convert">
+  <label for="crossing-list">Lista de cruzamentos (separe os números por espaço, vírgula ou hífen)</label>
+  <textarea id="crossing-list" rows="3" placeholder="Ex.: 6-33-10-25-5-12-2-6"></textarea>
+  <button id="race-convert-list" type="button" disabled>CONVERTER LISTA</button>
+  <p id="crossing-output" class="crossing-output" aria-live="polite">Aguardando uma conversão e uma lista.</p>
+ </div>
  <div class="race-scroll">
   <table class="race-table">
    <thead><tr><th>Posição</th><th>Número original</th><th>Passa a ser</th></tr></thead>
-   <tbody id="race-conversion-body"></tbody>
+   <tbody id="race-conversion-body"><tr><td colspan="3">Escolha os números acima para gerar a tabela.</td></tr></tbody>
   </table>
  </div>
 </section>
