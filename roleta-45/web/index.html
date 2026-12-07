@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b0b0f">
-<meta name="description" content="Roleta 45 — análise por duas tabelas de posições iniciadas no 20.">
+<meta name="description" content="Roleta 45 — análise por duas tabelas e conversão Race 20 para 30.">
 <title>ROULETA 45</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -31,6 +31,16 @@
    <button id="pair-check" type="button" disabled>CONFERIR</button>
   </div>
   <p id="pair-check-message" aria-live="polite"></p>
+ </div>
+</section>
+<section class="race-conversion" aria-labelledby="race-title">
+ <h2 id="race-title">Tabela Race · conversão 20 → 30</h2>
+ <p class="race-intro">Começa no 20 e no 30; as duas sequências avançam no sentido horário, pareando as 37 posições.</p>
+ <div class="race-scroll">
+  <table class="race-table">
+   <thead><tr><th>Posição</th><th>Número original</th><th>Passa a ser</th></tr></thead>
+   <tbody id="race-conversion-body"></tbody>
+  </table>
  </div>
 </section>
 <section class="tables" aria-label="Tabelas de posições">
