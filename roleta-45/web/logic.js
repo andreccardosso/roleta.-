@@ -9,14 +9,22 @@
  function mod37(n){return ((n%37)+37)%37;}
  var TABLE_CLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start+i)]);return a;})();
  var TABLE_ANTICLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start-i)]);return a;})();
- // Conversão Race: alinhar a posição do 20 com a posição do 30 e avançar no sentido horário.
- var RACE_CONVERSION=(function(){
-  var originalStart=WHEEL.indexOf(20),convertedStart=WHEEL.indexOf(30),pairs=[];
-  for(var i=0;i<37;i++)pairs.push({original:WHEEL[mod37(originalStart+i)],converted:WHEEL[mod37(convertedStart+i)]});
-  return pairs;
- })();
  function validNumber(n){return Number.isInteger(n)&&n>=0&&n<=36;}
- function getRaceConversion(){return RACE_CONVERSION.map(function(pair){return {original:pair.original,converted:pair.converted};});}
+ // Sem conversão inicial: só gera os 37 pares depois que o usuário escolher os dois números.
+ function getRaceConversion(originalStart,convertedStart){
+  if(!validNumber(originalStart)||!validNumber(convertedStart))return [];
+  var from=WHEEL.indexOf(originalStart),to=WHEEL.indexOf(convertedStart),pairs=[];
+  for(var i=0;i<37;i++)pairs.push({original:WHEEL[mod37(from+i)],converted:WHEEL[mod37(to+i)]});
+  return pairs;
+ }
+ function convertList(numbers,originalStart,convertedStart){
+  var pairs=getRaceConversion(originalStart,convertedStart);
+  if(!pairs.length)throw new RangeError('Escolha o número original e em qual número ele vai se transformar');
+  return numbers.map(function(n){
+   if(!validNumber(n))throw new RangeError('A lista deve conter apenas números inteiros de 0 a 36');
+   return pairs[WHEEL.indexOf(n)].converted;
+  });
+ }
  function coverageFor(center){
   if(!validNumber(center))throw new RangeError('Número deve estar entre 0 e 36');
   var at=WHEEL.indexOf(center),out=[];
@@ -44,5 +52,5 @@
   var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
   return n===0?'green':reds.indexOf(n)>=0?'red':'black';
  }
- return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,getPositionTables:function(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};},getRaceConversion:getRaceConversion,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
+ return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,getPositionTables:function(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};},getRaceConversion:getRaceConversion,convertList:convertList,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
 });
