@@ -64,6 +64,21 @@
    $('pair-check-message').textContent='Aguardando o próximo resultado.';$('pair-check-message').className='';
   }catch(e){error.textContent=e.message||'Erro ao calcular.';error.hidden=false;}
  }
+ $('mirror-open').addEventListener('click',function(){
+  var panel=$('mirror-panel'),opening=panel.hidden;
+  panel.hidden=!opening;
+  $('mirror-open').setAttribute('aria-expanded',String(opening));
+  if(opening)$('mirror-number').focus();
+ });
+ function consultMirror(){
+  var raw=$('mirror-number').value.trim(),answer=$('mirror-answer');
+  if(raw===''||!R.validNumber(Number(raw))){answer.textContent='Digite um número inteiro de 0 a 36.';answer.className='mirror-answer invalid';return;}
+  var chosen=Number(raw),converted=R.mirrorNumber(chosen);
+  answer.textContent='O número '+chosen+' é quem?  '+converted;
+  answer.className='mirror-answer has-result';
+ }
+ $('mirror-check').addEventListener('click',consultMirror);
+ $('mirror-number').addEventListener('keydown',function(e){if(e.key==='Enter')consultMirror();});
  $('pair-calculate').addEventListener('click',calculate);
  ['pair-first','pair-second'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calculate();});});
  $('pair-check').addEventListener('click',function(){
