@@ -22,7 +22,7 @@
   if(!pairs.length)throw new RangeError('Escolha o número original e em qual número ele vai se transformar');
   return numbers.map(function(n){
    if(!validNumber(n))throw new RangeError('A lista deve conter apenas números inteiros de 0 a 36');
-   return pairs[WHEEL.indexOf(n)].converted;
+   return pairs.find(function(pair){return pair.original===n;}).converted;
   });
  }
  function coverageFor(center){
