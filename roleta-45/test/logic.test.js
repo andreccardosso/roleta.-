@@ -48,6 +48,7 @@ test('conversão começa zerada e é criada a partir do par escolhido',()=>{
 });
 test('conversor transforma lista de cruzamentos e valida entradas',()=>{
  assert.deepEqual(R.convertList([20,14,31,5],20,30),[30,8,23,6]);
+ assert.deepEqual(R.convertList([5,20,14,31],20,30),[6,30,8,23]);
  assert.throws(()=>R.convertList([37],20,30));
  assert.throws(()=>R.convertList([1],null,null));
 });
