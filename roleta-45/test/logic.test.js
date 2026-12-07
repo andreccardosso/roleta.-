@@ -37,10 +37,21 @@ test('validação aceita apenas números inteiros de 0 a 36',()=>{
  assert.throws(()=>R.calculatePair(0,2.5));assert.throws(()=>R.verifyPairResult(R.calculatePair(1,2),37));
  assert.equal(R.validNumber(0),true);assert.equal(R.validNumber(36),true);assert.equal(R.validNumber('3'),false);
 });
-test('interface contém somente a estratégia das duas tabelas',()=>{
+test('espelhamento percorre a roda europeia no sentido inverso e é reversível',()=>{
+ const mirrored=R.getMirroredWheel();
+ assert.equal(mirrored.length,37);
+ assert.equal(new Set(mirrored).size,37);
+ assert.equal(mirrored[0],0);
+ for(let n=0;n<=36;n++)assert.equal(R.mirrorNumber(R.mirrorNumber(n)),n);
+ assert.equal(R.mirrorNumber(20),31);
+ assert.equal(R.mirrorNumber(23),24);
+ assert.throws(()=>R.mirrorNumber(37));
+});
+test('interface contém consulta Qual número é quem sem alterar as duas tabelas',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
  assert.match(html,/Analisar dois números/);assert.match(html,/pair-table-clockwise/);assert.match(html,/pair-table-anticlockwise/);
+ assert.match(html,/QUAL NÚMERO É QUEM\?/);assert.match(html,/mirror-number/);
  assert.doesNotMatch(html,/Tabela Race|Ajuste da fórmula|Fórmula de cálculo|Quem é o zero/);
  assert.doesNotMatch(app,/changeAdjustment|R\.select\(|R\.setAdjustment\(|R\.getOriginalPairs/);
  assert.doesNotThrow(()=>new Function(app));
