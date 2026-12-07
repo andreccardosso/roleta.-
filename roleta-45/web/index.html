@@ -33,6 +33,19 @@
   <p id="pair-check-message" aria-live="polite"></p>
  </div>
 </section>
+<section class="mirror-tool" aria-labelledby="mirror-title">
+ <h2 id="mirror-title">Qual número é quem?</h2>
+ <p>Digite um número para consultar seu correspondente com a ordem física da roda invertida.</p>
+ <button id="mirror-open" class="primary" type="button" aria-expanded="false" aria-controls="mirror-panel">QUAL NÚMERO É QUEM?</button>
+ <div id="mirror-panel" class="mirror-panel" hidden>
+  <label for="mirror-number">Qual número?</label>
+  <div class="mirror-controls">
+   <input id="mirror-number" type="number" min="0" max="36" inputmode="numeric" placeholder="0 a 36">
+   <button id="mirror-check" type="button">CONSULTAR</button>
+  </div>
+  <div id="mirror-answer" class="mirror-answer" aria-live="polite">Escolha um número de 0 a 36.</div>
+ </div>
+</section>
 <section class="tables" aria-label="Tabelas de posições">
  <article class="table-card">
   <h2>Tabela 1 · Sentido horário</h2>
