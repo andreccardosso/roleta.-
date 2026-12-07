@@ -37,11 +37,11 @@ test('validação aceita apenas números inteiros de 0 a 36',()=>{
  assert.throws(()=>R.calculatePair(0,2.5));assert.throws(()=>R.verifyPairResult(R.calculatePair(1,2),37));
  assert.equal(R.validNumber(0),true);assert.equal(R.validNumber(36),true);assert.equal(R.validNumber('3'),false);
 });
-test('interface contém somente a estratégia das duas tabelas',()=>{
+test('conversão Race 20 para 30 pareia as 37 posições no sentido horário',()=>{\n const pairs=R.getRaceConversion();\n assert.equal(pairs.length,37);\n assert.deepEqual(pairs.slice(0,5),[{original:20,converted:30},{original:14,converted:8},{original:31,converted:23},{original:9,converted:10},{original:22,converted:5}]);\n assert.equal(pairs.find(p=>p.original===5).converted,6);\n assert.equal(new Set(pairs.map(p=>p.original)).size,37);\n assert.equal(new Set(pairs.map(p=>p.converted)).size,37);\n});\ntest('interface exibe a tabela Race 20 para 30 sem remover as duas tabelas',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
  assert.match(html,/Analisar dois números/);assert.match(html,/pair-table-clockwise/);assert.match(html,/pair-table-anticlockwise/);
- assert.doesNotMatch(html,/Tabela Race|Ajuste da fórmula|Fórmula de cálculo|Quem é o zero/);
+ assert.match(html,/Tabela Race · conversão 20 → 30/);assert.match(html,/race-conversion-body/);
  assert.doesNotMatch(app,/changeAdjustment|R\.select\(|R\.setAdjustment\(|R\.getOriginalPairs/);
- assert.doesNotThrow(()=>new Function(app));
+ assert.match(app,/renderRaceConversion/);assert.doesNotThrow(()=>new Function(app));
 });
