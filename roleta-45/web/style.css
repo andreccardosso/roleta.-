@@ -56,3 +56,13 @@ tbody tr.start-row td{background:#29230d;color:#ffeb3b;font-weight:900}
 .foot{margin:12px 4px 0;color:#77715f;text-align:center;font-size:10px;line-height:1.4}
 @media(max-width:460px){#app{padding:8px 8px 18px}.output{grid-template-columns:1fr}.tables{grid-template-columns:1fr}.table-card h2{min-height:0}.table-scroll{max-height:260px}}
 @media(max-width:340px){.coverage{gap:2px}.coverage span{font-size:10px;min-height:28px}.inputs{gap:6px}}
+
+.race-conversion{margin-top:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.race-conversion h2{margin:0;color:var(--gold);font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.race-intro{margin:6px 0 10px;color:var(--mut);font-size:11px;line-height:1.45}
+.race-scroll{max-height:390px;overflow:auto;border:1px solid #51451d;border-radius:8px}
+.race-table{width:100%;border-collapse:collapse;font:13px ui-monospace,monospace}
+.race-table th{position:sticky;top:0;background:#292718;color:var(--gold2);padding:8px;text-align:center}
+.race-table td{padding:7px 8px;border-bottom:1px solid #30303a;text-align:center}
+.race-table td:last-child{color:#ffeb3b;font-weight:900}
+.race-table tr:first-child td{background:#29230d;font-weight:900}
