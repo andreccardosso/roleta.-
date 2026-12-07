@@ -37,7 +37,15 @@ test('validação aceita apenas números inteiros de 0 a 36',()=>{
  assert.throws(()=>R.calculatePair(0,2.5));assert.throws(()=>R.verifyPairResult(R.calculatePair(1,2),37));
  assert.equal(R.validNumber(0),true);assert.equal(R.validNumber(36),true);assert.equal(R.validNumber('3'),false);
 });
-test('conversão Race 20 para 30 pareia as 37 posições no sentido horário',()=>{\n const pairs=R.getRaceConversion();\n assert.equal(pairs.length,37);\n assert.deepEqual(pairs.slice(0,5),[{original:20,converted:30},{original:14,converted:8},{original:31,converted:23},{original:9,converted:10},{original:22,converted:5}]);\n assert.equal(pairs.find(p=>p.original===5).converted,6);\n assert.equal(new Set(pairs.map(p=>p.original)).size,37);\n assert.equal(new Set(pairs.map(p=>p.converted)).size,37);\n});\ntest('interface exibe a tabela Race 20 para 30 sem remover as duas tabelas',()=>{
+test('conversão Race 20 para 30 pareia as 37 posições no sentido horário',()=>{
+ const pairs=R.getRaceConversion();
+ assert.equal(pairs.length,37);
+ assert.deepEqual(pairs.slice(0,5),[{original:20,converted:30},{original:14,converted:8},{original:31,converted:23},{original:9,converted:10},{original:22,converted:5}]);
+ assert.equal(pairs.find(p=>p.original===5).converted,6);
+ assert.equal(new Set(pairs.map(p=>p.original)).size,37);
+ assert.equal(new Set(pairs.map(p=>p.converted)).size,37);
+});
+test('interface exibe a tabela Race 20 para 30 sem remover as duas tabelas',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
  assert.match(html,/Analisar dois números/);assert.match(html,/pair-table-clockwise/);assert.match(html,/pair-table-anticlockwise/);
