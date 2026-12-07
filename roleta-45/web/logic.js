@@ -10,6 +10,13 @@
  var TABLE_CLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start+i)]);return a;})();
  var TABLE_ANTICLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start-i)]);return a;})();
  function validNumber(n){return Number.isInteger(n)&&n>=0&&n<=36;}
+ // Espelha a ordem física da roda europeia mantendo o zero como ponto fixo.
+ function mirrorNumber(n){
+  if(!validNumber(n))throw new RangeError('Número deve estar entre 0 e 36');
+  var position=WHEEL.indexOf(n);
+  return WHEEL[mod37(-position)];
+ }
+ function getMirroredWheel(){return WHEEL.map(function(n){return mirrorNumber(n);});}
  function getPositionTables(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};}
  function coverageFor(center){
   if(!validNumber(center))throw new RangeError('Número deve estar entre 0 e 36');
@@ -38,5 +45,5 @@
   var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
   return n===0?'green':reds.indexOf(n)>=0?'red':'black';
  }
- return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,getPositionTables:getPositionTables,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
+ return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,mirrorNumber:mirrorNumber,getMirroredWheel:getMirroredWheel,getPositionTables:getPositionTables,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
 });
