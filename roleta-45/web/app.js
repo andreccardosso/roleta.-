@@ -22,7 +22,7 @@
   });
  }
  function parseCrossingList(value){
-  var tokens=value.trim().split(/[\\s,;|\\-]+/).filter(Boolean);
+  var tokens=value.trim().split(/[\s,;|\-]+/).filter(Boolean);
   if(!tokens.length||tokens.some(function(x){return !/^(?:[0-9]|[12][0-9]|3[0-6])$/.test(x);}))return null;
   return tokens.map(Number);
  }
