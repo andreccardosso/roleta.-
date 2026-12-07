@@ -9,6 +9,16 @@
  function el(tag,cls,txt){var node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;}
  function save(){try{storage.setItem(R.HISTORY_KEY,JSON.stringify(history.slice(-100)));}catch(e){}}
  function fmt(n){return (n<0?'−':'')+Math.abs(n).toFixed(4).replace('.',',');}
+ function renderRaceConversion(){
+  var body=$('race-conversion-body');body.textContent='';
+  R.getRaceConversion().forEach(function(pair,i){
+   var tr=el('tr',i===0?'race-start':'');
+   tr.appendChild(el('td',null,String(i+1)));
+   tr.appendChild(el('td',null,String(pair.original)));
+   tr.appendChild(el('td',null,String(pair.converted)));
+   body.appendChild(tr);
+  });
+ }
  function renderTables(){
   var t=R.getPositionTables();
   [['pair-table-clockwise',t.clockwise],['pair-table-anticlockwise',t.anticlockwise]].forEach(function(entry){
@@ -82,5 +92,5 @@
   if(!window.confirm('Apagar o histórico desta estratégia?'))return;
   history=[];current=null;save();renderOutput(null);renderHistory();$('pair-check').disabled=true;$('pair-check-message').textContent='';$('pair-result').value='';
  });
- renderTables();renderOutput(current);renderHistory();$('pair-check').disabled=!current;
+ renderRaceConversion();renderTables();renderOutput(current);renderHistory();$('pair-check').disabled=!current;
 })();
