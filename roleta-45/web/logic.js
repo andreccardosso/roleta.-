@@ -9,8 +9,14 @@
  function mod37(n){return ((n%37)+37)%37;}
  var TABLE_CLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start+i)]);return a;})();
  var TABLE_ANTICLOCKWISE=(function(){var start=WHEEL.indexOf(20),a=[];for(var i=0;i<37;i++)a.push(WHEEL[mod37(start-i)]);return a;})();
+ // Conversão Race: alinhar a posição do 20 com a posição do 30 e avançar no sentido horário.
+ var RACE_CONVERSION=(function(){
+  var originalStart=WHEEL.indexOf(20),convertedStart=WHEEL.indexOf(30),pairs=[];
+  for(var i=0;i<37;i++)pairs.push({original:WHEEL[mod37(originalStart+i)],converted:WHEEL[mod37(convertedStart+i)]});
+  return pairs;
+ })();
  function validNumber(n){return Number.isInteger(n)&&n>=0&&n<=36;}
- function getPositionTables(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};}
+ function getRaceConversion(){return RACE_CONVERSION.map(function(pair){return {original:pair.original,converted:pair.converted};});}
  function coverageFor(center){
   if(!validNumber(center))throw new RangeError('Número deve estar entre 0 e 36');
   var at=WHEEL.indexOf(center),out=[];
@@ -38,5 +44,5 @@
   var reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
   return n===0?'green':reds.indexOf(n)>=0?'red':'black';
  }
- return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,getPositionTables:getPositionTables,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
+ return {WHEEL:WHEEL.slice(),HISTORY_KEY:HISTORY_KEY,mod37:mod37,validNumber:validNumber,getPositionTables:function(){return {clockwise:TABLE_CLOCKWISE.slice(),anticlockwise:TABLE_ANTICLOCKWISE.slice()};},getRaceConversion:getRaceConversion,coverageFor:coverageFor,calculatePair:calculatePair,verifyPairResult:verifyPairResult,colorOf:colorOf};
 });
