@@ -9,6 +9,23 @@
  function el(tag,cls,txt){var node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;}
  function save(){try{storage.setItem(R.HISTORY_KEY,JSON.stringify(history.slice(-100)));}catch(e){}}
  function fmt(n){return (n<0?'−':'')+Math.abs(n).toFixed(4).replace('.',',');}
+ var activeConversion=null;
+ function renderRaceConversion(){
+  var body=$('race-conversion-body');body.textContent='';
+  if(!activeConversion){body.appendChild(el('tr','', ''));var empty=body.firstChild;empty.appendChild(el('td',null,'Escolha os números acima para gerar a tabela.'));empty.firstChild.colSpan=3;return;}
+  activeConversion.forEach(function(pair,i){
+   var tr=el('tr',i===0?'race-start':'');
+   tr.appendChild(el('td',null,String(i+1)));
+   tr.appendChild(el('td',null,String(pair.original)));
+   tr.appendChild(el('td',null,String(pair.converted)));
+   body.appendChild(tr);
+  });
+ }
+ function parseCrossingList(value){
+  var tokens=value.trim().split(/[\s,;|\-]+/).filter(Boolean);
+  if(!tokens.length||tokens.some(function(x){return !/^(?:[0-9]|[12][0-9]|3[0-6])$/.test(x);}))return null;
+  return tokens.map(Number);
+ }
  function renderTables(){
   var t=R.getPositionTables();
   [['pair-table-clockwise',t.clockwise],['pair-table-anticlockwise',t.anticlockwise]].forEach(function(entry){
@@ -64,6 +81,26 @@
    $('pair-check-message').textContent='Aguardando o próximo resultado.';$('pair-check-message').className='';
   }catch(e){error.textContent=e.message||'Erro ao calcular.';error.hidden=false;}
  }
+ // Preenche os seletores com os números de 0 a 36; nenhum par vem pré-selecionado.
+ ['race-original','race-target'].forEach(function(id){
+  for(var n=0;n<=36;n++)$(id).appendChild(new Option(String(n),String(n)));
+ });
+ $('wheel-order').textContent=R.WHEEL.join(' · ');
+ $('race-apply').addEventListener('click',function(){
+  var from=$('race-original').value,to=$('race-target').value,msg=$('race-message');
+  if(from===''||to===''){msg.textContent='Escolha os dois números para gerar a conversão.';return;}
+  activeConversion=R.getRaceConversion(Number(from),Number(to));
+  msg.textContent='Conversão ativa: '+from+' passa a ser '+to+'. Os 37 números foram pareados no sentido horário.';
+  $('race-convert-list').disabled=false;renderRaceConversion();
+  $('crossing-output').textContent='Conversão pronta. Agora informe sua lista de cruzamentos.';
+ });
+ $('race-convert-list').addEventListener('click',function(){
+  var numbers=parseCrossingList($('crossing-list').value),out=$('crossing-output');
+  if(!activeConversion){out.textContent='Primeiro gere uma conversão.';return;}
+  if(!numbers){out.textContent='Confira a lista: use somente números inteiros de 0 a 36.';return;}
+  try{out.textContent=R.convertList(numbers,Number($('race-original').value),Number($('race-target').value)).join(' - ');}
+  catch(e){out.textContent=e.message;}
+ });
  $('pair-calculate').addEventListener('click',calculate);
  ['pair-first','pair-second'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')calculate();});});
  $('pair-check').addEventListener('click',function(){
@@ -82,5 +119,5 @@
   if(!window.confirm('Apagar o histórico desta estratégia?'))return;
   history=[];current=null;save();renderOutput(null);renderHistory();$('pair-check').disabled=true;$('pair-check-message').textContent='';$('pair-result').value='';
  });
- renderTables();renderOutput(current);renderHistory();$('pair-check').disabled=!current;
+ renderRaceConversion();renderTables();renderOutput(current);renderHistory();$('pair-check').disabled=!current;
 })();

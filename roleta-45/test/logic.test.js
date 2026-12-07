@@ -37,11 +37,26 @@ test('validação aceita apenas números inteiros de 0 a 36',()=>{
  assert.throws(()=>R.calculatePair(0,2.5));assert.throws(()=>R.verifyPairResult(R.calculatePair(1,2),37));
  assert.equal(R.validNumber(0),true);assert.equal(R.validNumber(36),true);assert.equal(R.validNumber('3'),false);
 });
-test('interface contém somente a estratégia das duas tabelas',()=>{
+test('conversão começa zerada e é criada a partir do par escolhido',()=>{
+ assert.deepEqual(R.getRaceConversion(),[]);
+ const pairs=R.getRaceConversion(20,30);
+ assert.equal(pairs.length,37);
+ assert.deepEqual(pairs.slice(0,5),[{original:20,converted:30},{original:14,converted:8},{original:31,converted:23},{original:9,converted:10},{original:22,converted:5}]);
+ assert.equal(pairs.find(p=>p.original===5).converted,6);
+ assert.equal(new Set(pairs.map(p=>p.original)).size,37);
+ assert.equal(new Set(pairs.map(p=>p.converted)).size,37);
+});
+test('conversor transforma lista de cruzamentos e valida entradas',()=>{
+ assert.deepEqual(R.convertList([20,14,31,5],20,30),[30,8,23,6]);
+ assert.deepEqual(R.convertList([5,20,14,31],20,30),[6,30,8,23]);
+ assert.throws(()=>R.convertList([37],20,30));
+ assert.throws(()=>R.convertList([1],null,null));
+});
+test('interface permite escolher a conversão sem padrão e converter listas',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
  assert.match(html,/Analisar dois números/);assert.match(html,/pair-table-clockwise/);assert.match(html,/pair-table-anticlockwise/);
- assert.doesNotMatch(html,/Tabela Race|Ajuste da fórmula|Fórmula de cálculo|Quem é o zero/);
- assert.doesNotMatch(app,/changeAdjustment|R\.select\(|R\.setAdjustment\(|R\.getOriginalPairs/);
- assert.doesNotThrow(()=>new Function(app));
+ assert.match(html,/Qual número original/);assert.match(html,/Vai passar a ser qual número/);assert.match(html,/crossing-list/);
+ assert.match(html,/race-conversion-body/);
+ assert.match(app,/renderRaceConversion/);assert.match(app,/race-apply/);assert.match(app,/convertList/);assert.doesNotThrow(()=>new Function(app));
 });

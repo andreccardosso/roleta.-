@@ -56,3 +56,24 @@ tbody tr.start-row td{background:#29230d;color:#ffeb3b;font-weight:900}
 .foot{margin:12px 4px 0;color:#77715f;text-align:center;font-size:10px;line-height:1.4}
 @media(max-width:460px){#app{padding:8px 8px 18px}.output{grid-template-columns:1fr}.tables{grid-template-columns:1fr}.table-card h2{min-height:0}.table-scroll{max-height:260px}}
 @media(max-width:340px){.coverage{gap:2px}.coverage span{font-size:10px;min-height:28px}.inputs{gap:6px}}
+
+.race-conversion{margin-top:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.race-conversion h2{margin:0;color:var(--gold);font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.race-intro{margin:6px 0 10px;color:var(--mut);font-size:11px;line-height:1.45}
+.race-scroll{max-height:390px;overflow:auto;border:1px solid #51451d;border-radius:8px}
+.race-table{width:100%;border-collapse:collapse;font:13px ui-monospace,monospace}
+.race-table th{position:sticky;top:0;background:#292718;color:var(--gold2);padding:8px;text-align:center}
+.race-table td{padding:7px 8px;border-bottom:1px solid #30303a;text-align:center}
+.race-table td:last-child{color:#ffeb3b;font-weight:900}
+.race-table tr:first-child td{background:#29230d;font-weight:900}
+
+.wheel-order{margin:10px 0;padding:9px;border:1px solid #373222;border-radius:8px;background:#101015;color:var(--mut);font-size:11px;line-height:1.7}
+.wheel-order strong{color:var(--gold2)}.wheel-order p{margin:5px 0 0;overflow-wrap:anywhere;color:var(--txt);font:11px/1.8 ui-monospace,monospace}
+.conversion-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.conversion-controls label,.race-list-convert label{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:10px;font-weight:800;text-transform:uppercase}
+.conversion-controls select,.race-list-convert textarea{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid var(--gold);border-radius:8px;background:#242216;color:var(--gold2);font-size:16px}
+.race-message,.crossing-output{margin:8px 0;color:var(--gold2);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.race-list-convert{margin:12px 0;padding-top:10px;border-top:1px solid #373222}
+.race-list-convert textarea{margin-top:6px;resize:vertical;font:13px/1.5 ui-monospace,monospace}
+.race-list-convert button{width:100%;min-height:42px;margin-top:7px;border:1px solid var(--gold);border-radius:8px;background:#242216;color:var(--gold2);font-size:12px;font-weight:900}
+.race-list-convert button:disabled{opacity:.35;cursor:not-allowed}
